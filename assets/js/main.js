@@ -149,35 +149,70 @@
   }
 
   /* ------------------------------------------------------------------------
-     Interactive Simulation Animation Toggle (Live GIF <-> Final Static PNG)
+     Interactive 3-View Media Switcher for 2025 RTO Paper (Live 3D / 3D Final / 2D Block)
      ------------------------------------------------------------------------ */
-  const simToggleBtn = document.getElementById('rto3d-anim-toggle');
-  const simImg = document.getElementById('rto3d-figure-img');
-  const simFigureBtn = document.getElementById('rto3d-figure-btn');
-  const simBadge = document.getElementById('rto3d-live-badge');
+  const rtoViews = {
+    anim3d: {
+      src: 'assets/images/rto-3d-column-anim.gif',
+      alt: 'Animated comparison of deterministic vs robust 3D finite-strain topology optimization of a pinned column',
+      title: '3D Finite-Strain Robust Topology Optimization — Live Evolution (40×40×120 C++17 GMG)',
+      caption: 'Live optimization evolution of a 3D pinned column (192,000 H8 elements, 610,203 DOFs via C++17 Geometric Multigrid). Unlike the solid deterministic column, the robust design evolves a hollow braced lattice that resists buckling under uncertainty.',
+      badgeText: 'Live 3D Evolution',
+      isLive: true
+    },
+    final3d: {
+      src: 'assets/images/rto-3d-column.png',
+      alt: 'Converged deterministic vs robust 3D finite-strain topology optimization of a pinned column with cross-sections',
+      title: '3D Finite-Strain Robust Topology Optimization — Converged Final Design',
+      caption: 'Converged 3D pinned column topologies with mid-Y and mid-Z cross-sections (40×40×120 mesh, C++17 Element-Galerkin Geometric Multigrid, material uncertainty).',
+      badgeText: '3D Converged',
+      isLive: false
+    },
+    block2d: {
+      src: 'assets/images/rto-2d-block.png',
+      alt: '2D compression block benchmark comparing deterministic design against robust RD-10 design under combined load, material, and geometric uncertainties',
+      title: '2D Finite-Strain Compression Block Benchmark (160×160 Q4, Combined Uncertainties)',
+      caption: 'Paper Section 7 benchmark (160×160 Q4 mesh, combined loading, material, and geometric KL random fields): the robust optimum (RD-10) replaces slender deterministic columns with curved outer Y-legs and upper shear-bracing arches.',
+      badgeText: '2D Benchmark',
+      isLive: false
+    }
+  };
 
-  if (simToggleBtn && simImg && simFigureBtn) {
-    const animSrc = simImg.dataset.animSrc;
-    const staticSrc = simImg.dataset.staticSrc;
-    let isAnimated = !prefersReducedMotion;
+  const rtoImg = document.getElementById('rto-figure-img');
+  const rtoBtn = document.getElementById('rto-figure-btn');
+  const rtoCaption = document.getElementById('rto-figure-caption');
+  const rtoBadge = document.getElementById('rto-live-badge');
+  const rtoTabs = document.querySelectorAll('[data-rto-view]');
 
-    const renderSimState = () => {
-      const src = isAnimated ? animSrc : staticSrc;
-      simImg.src = src;
-      simFigureBtn.dataset.fullSrc = src;
-      simToggleBtn.textContent = isAnimated ? 'Final Frame' : 'Play 3D';
-      simToggleBtn.setAttribute('aria-pressed', String(isAnimated));
-      if (simBadge) {
-        simBadge.classList.toggle('is-paused', !isAnimated);
-        const label = simBadge.querySelector('.live-badge-text');
-        if (label) label.textContent = isAnimated ? 'Live 3D Evolution' : 'Converged Design';
-      }
-    };
+  const setRtoView = (viewKey) => {
+    const view = rtoViews[viewKey];
+    if (!view || !rtoImg || !rtoBtn) return;
 
-    renderSimState();
-    simToggleBtn.addEventListener('click', () => {
-      isAnimated = !isAnimated;
-      renderSimState();
+    rtoImg.src = view.src;
+    rtoImg.alt = view.alt;
+    rtoBtn.dataset.fullSrc = view.src;
+    rtoBtn.dataset.title = view.title;
+    rtoBtn.dataset.alt = view.alt;
+    rtoBtn.dataset.caption = view.caption;
+    if (rtoCaption) rtoCaption.textContent = view.caption;
+
+    if (rtoBadge) {
+      rtoBadge.classList.toggle('is-paused', !view.isLive);
+      const label = rtoBadge.querySelector('.live-badge-text');
+      if (label) label.textContent = view.badgeText;
+    }
+
+    rtoTabs.forEach((tab) => {
+      const active = tab.dataset.rtoView === viewKey;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-pressed', String(active));
+    });
+  };
+
+  if (rtoTabs.length) {
+    setRtoView(prefersReducedMotion ? 'final3d' : 'anim3d');
+    rtoTabs.forEach((tab) => {
+      tab.addEventListener('click', () => setRtoView(tab.dataset.rtoView));
     });
   }
 
@@ -201,6 +236,7 @@
     if (pubCount) {
       pubCount.textContent = `Showing ${visible} of ${pubItems.length} entries`;
     }
+    updateOnScroll();
   };
 
   filterBtns.forEach((btn) => {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nan Feng, Ph.D. — Computational Mechanics, Uncertainty Quantification &amp; Scientific ML</title>
-  <meta name="description" content="Personal website of Nan Feng, Ph.D. — Research Fellow at the University of Michigan specializing in computational mechanics, uncertainty quantification, variational Bayesian inference, 3D metamaterial homogenization, robust topology optimization, and scientific machine learning.">
+  <meta name="description" content="Personal website of Nan Feng, Ph.D. — Research Fellow at the University of Michigan specializing in computational mechanics, uncertainty quantification, variational Bayesian inference, 3D metamaterial homogenization, multiscale stability, robust topology optimization, and scientific machine learning.">
   <meta name="author" content="Nan Feng">
   <link rel="canonical" href="https://nfeng2022.github.io/">
 
@@ -73,9 +73,10 @@
       "Variational Bayesian Inference",
       "Scientific Machine Learning",
       "3D Metamaterial Homogenization",
+      "Multiscale Stability Analysis",
       "Finite Element Analysis",
       "Robust Topology Optimization",
-      "Multiscale Homogenization"
+      "Structural Dynamics"
     ]
   }
   </script>
@@ -94,8 +95,7 @@
       <nav class="nav-wrap" aria-label="Primary navigation">
         <ul class="nav-links" id="nav-links">
           <li><a href="#about">About</a></li>
-          <li><a href="#research">Research</a></li>
-          <li><a href="#publications">Publications</a></li>
+          <li><a href="#publications">Research &amp; Publications</a></li>
           <li><a href="#software">Software</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -213,7 +213,7 @@
               I am a Postdoctoral Research Fellow in the Department of Mechanical Engineering at the <strong>University of Michigan</strong>, working with <a href="https://me.engin.umich.edu/people/faculty/xun-huan/" target="_blank" rel="noopener">Prof. Xun Huan</a> on amortized variational Bayesian inference and differentiable finite-element solvers for inverse problems in solid mechanics. I received my Ph.D. in Civil Engineering (Computational Mechanics) from the <strong>University of Notre Dame</strong> in May 2023 under the advisement of <a href="https://sites.google.com/view/cpssl/home" target="_blank" rel="noopener">Prof. Kapil Khandelwal</a>, following earlier research at <strong>Tongji University</strong> and a B.Eng. from <strong>Beijing Jiaotong University</strong>.
             </p>
             <p>
-              Across nearly a decade of research and computational software engineering, my goal has been to bridge high-fidelity continuum physics with modern machine learning and probabilistic computing. From <strong>3D nonlinear homogenization and buckling stability of periodic Schwarz-P metamaterials</strong> in my Ph.D. dissertation to <strong>3D C++17 robust topology optimization</strong> and <strong>differentiable Bayesian FEM</strong>, my work accelerates complex nonlinear simulations by orders of magnitude without sacrificing physical rigor.
+              Across nearly a decade of research and computational software engineering, my goal has been to bridge high-fidelity continuum physics with modern machine learning and probabilistic computing. From <strong>3D nonlinear homogenization and multiscale buckling stability of periodic Schwarz-P metamaterials</strong> and <strong>sparse neural networks for structural dynamics</strong> in my Ph.D. work to <strong>3D C++17 robust topology optimization</strong> and <strong>differentiable Bayesian FEM</strong>, my work accelerates complex nonlinear simulations by orders of magnitude without sacrificing physical rigor.
             </p>
             <p>
               I welcome inquiries regarding <strong>industry R&amp;D opportunities</strong> (scientific machine learning, computational mechanics, simulation/CAE, and applied research) as well as <strong>academic and interdisciplinary collaborations</strong>.
@@ -225,8 +225,8 @@
             <ul class="focus-list">
               <li>Amortized Variational Bayesian Inference &amp; Differentiable FEM</li>
               <li>2D &amp; 3D Finite-Strain Robust Topology Optimization</li>
-              <li>3D Nonlinear Homogenization &amp; Stability of Periodic Metamaterials</li>
-              <li>Data-Driven FE² Surrogates with Analytical Tangents</li>
+              <li>2D &amp; 3D Nonlinear Homogenization &amp; Multiscale Stability of Metamaterials</li>
+              <li>Data-Driven FE² Surrogates &amp; Sparse Neural Networks for Dynamics</li>
               <li>Uncertainty Quantification, Stochastic FEM &amp; PINNs</li>
               <li>High-Performance C++17 &amp; Python Scientific Solvers</li>
             </ul>
@@ -235,220 +235,14 @@
       </div>
     </section>
 
-    <!-- Research Highlights -->
-    <section class="section section-subtle" id="research">
+    <!-- Unified Research & Publications -->
+    <section class="section section-subtle" id="publications">
       <div class="container">
         <div class="section-header" data-reveal>
           <div>
-            <h2 class="section-title">Research Highlights</h2>
-            <p class="section-desc">Representative work spanning probabilistic inverse mechanics, live 3D robust topology optimization, 3D metamaterial homogenization &amp; buckling stability, and stochastic multiscale simulation. Click any figure to enlarge.</p>
-          </div>
-        </div>
-
-        <div class="research-grid">
-          <!-- Card 1 -->
-          <article class="research-card" data-reveal>
-            <div class="research-figure-frame">
-              <button
-                class="research-figure-btn"
-                type="button"
-                data-full-src="assets/images/vbi-posterior-stress.png"
-                data-title="Amortized Variational Bayesian Inference for Stress Prediction"
-                data-alt="Comparison of predicted mean von Mises stress surfaces from proposed amortized VBI, classical two-stage VI, and reference solution"
-                data-caption="Cook's membrane benchmark: predicted posterior-predictive mean internal von Mises stress surfaces across noisy tip-displacement observations (Proposed Joint Amortized VBI vs. Classical Two-Stage Method vs. Reference)."
-                aria-label="Enlarge figure: Amortized Variational Bayesian Inference for Stress Prediction"
-              >
-                <img src="assets/images/vbi-posterior-stress.png" alt="Predicted mean von Mises stress surfaces comparing proposed amortized VBI, classical method, and reference" width="1200" height="638" loading="lazy">
-                <span class="zoom-hint">Click to zoom</span>
-              </button>
-            </div>
-            <div class="research-body">
-              <span class="research-kicker">BAYESIAN UQ · DIFFERENTIABLE FEM · 2023–PRESENT</span>
-              <h3>Amortized Variational Bayesian Inference for Inverse Mechanics</h3>
-              <p>
-                Predicting unobservable interior stresses from sparse, noisy sensor measurements typically requires costly online MCMC and forward FEA runs. We developed a joint amortized variational Bayesian framework backed by an in-house differentiable TensorFlow FEM solver, shifting heavy computation offline to deliver accurate posterior-predictive distributions in milliseconds.
-              </p>
-              <div class="card-links">
-                <a class="pill-link" href="https://arxiv.org/abs/2605.03710" target="_blank" rel="noopener">arXiv:2605.03710</a>
-                <a class="pill-link" href="https://github.com/nfeng2022/Variational-Bayesian-Inference-for-Computational-Mechanics" target="_blank" rel="noopener">GitHub Code</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2 (Live 3D Simulation Animation!) -->
-          <article class="research-card" data-reveal style="--reveal-delay: 70ms;">
-            <div class="research-figure-frame">
-              <button
-                class="research-figure-btn"
-                id="rto3d-figure-btn"
-                type="button"
-                data-full-src="assets/images/rto-3d-column-anim.gif"
-                data-title="3D Finite-Strain Robust Topology Optimization (40×40×120 C++17 GMG)"
-                data-alt="Animated comparison of deterministic vs robust 3D finite-strain topology optimization of a pinned column with mid-plane cross sections"
-                data-caption="Live optimization evolution of a 3D pinned column under finite-strain hyperelasticity and spatial material uncertainty (192,000 H8 elements, 610,203 DOFs via C++17 Element-Galerkin Geometric Multigrid). Unlike the solid deterministic column, the robust topology evolves a hollow braced lattice that resists buckling."
-                aria-label="Enlarge animation: 3D Finite-Strain Robust Topology Optimization"
-              >
-                <img
-                  id="rto3d-figure-img"
-                  src="assets/images/rto-3d-column-anim.gif"
-                  data-anim-src="assets/images/rto-3d-column-anim.gif"
-                  data-static-src="assets/images/rto-3d-column.png"
-                  alt="Animated comparison of deterministic vs robust 3D finite-strain topology optimization of a pinned column"
-                  width="1030"
-                  height="423"
-                  loading="lazy"
-                >
-                <span class="zoom-hint">Click to zoom</span>
-              </button>
-            </div>
-            <div class="research-body">
-              <div class="research-kicker-row">
-                <span class="research-kicker">ROBUST DESIGN · C++17 HPC · IJNME 2025</span>
-                <span class="live-badge" id="rto3d-live-badge">
-                  <span class="live-badge-dot" aria-hidden="true"></span>
-                  <span class="live-badge-text">Live 3D Evolution</span>
-                </span>
-              </div>
-              <h3>2D &amp; 3D Finite-Strain Robust Topology Optimization</h3>
-              <p>
-                Deterministic nonlinear designs can buckle catastrophically under load shifts, material variability, or fabrication imperfections. We formulated a coupled second-order perturbation UQ and exact adjoint sensitivity framework for finite-strain hyperelastic structures, extended to 3D with a multi-threaded C++17 Geometric Multigrid solver scaling past 610k DOFs in under 4 GB RAM.
-              </p>
-              <div class="card-links">
-                <button class="pill-link" id="rto3d-anim-toggle" type="button" aria-pressed="true">Final Frame</button>
-                <a class="pill-link" href="https://doi.org/10.1002/nme.70143" target="_blank" rel="noopener">IJNME Paper</a>
-                <a class="pill-link" href="https://github.com/nfeng2022/3D-Finite-Strain-Robust-Topology-Optimization" target="_blank" rel="noopener">3D C++17</a>
-                <a class="pill-link" href="https://github.com/nfeng2022/Finite-Strain-Robust-Topology-Optimization" target="_blank" rel="noopener">2D Python</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3 (NEW: Ph.D. Dissertation — 3D Homogenization of Periodic Metamaterials) -->
-          <article class="research-card" data-reveal>
-            <div class="research-figure-frame">
-              <button
-                class="research-figure-btn"
-                type="button"
-                data-full-src="assets/images/schwarz-p-metamaterial.png"
-                data-title="3D Finite-Strain Data-Driven Homogenization of Schwarz-P Metamaterials"
-                data-alt="Periodic 3D Schwarz-P metamaterial microstructure, reference and deformed unit cell under macroscopic deformation gradient, and macroscopic stress-strain curves comparing GP, SGP, DNN, and latent variable surrogates"
-                data-caption="Ph.D. dissertation research: 3D finite-strain homogenization of periodic Schwarz-P triply periodic minimal surface (TPMS) metamaterials. Comparison of Gaussian process (GP), sparse GP (SGP), deep neural network, and deep variational latent variable constitutive surrogates against high-fidelity RVE homogenization."
-                aria-label="Enlarge figure: 3D Finite-Strain Data-Driven Homogenization of Schwarz-P Metamaterials"
-              >
-                <img src="assets/images/schwarz-p-metamaterial.png" alt="3D Schwarz-P periodic metamaterial unit cell homogenization and machine learning constitutive surrogate comparison" width="1024" height="343" loading="lazy">
-                <span class="zoom-hint">Click to zoom</span>
-              </button>
-            </div>
-            <div class="research-body">
-              <span class="research-kicker">PH.D. DISSERTATION · 3D METAMATERIALS · NOTRE DAME</span>
-              <h3>3D Finite-Strain Homogenization of Periodic Metamaterials</h3>
-              <p>
-                Full 3D multiscale FE² simulations of architected cellular metamaterials (such as triply periodic Schwarz-P lattices) are computationally prohibitive at finite deformations. In my Ph.D. dissertation (with K. Khandelwal, S. Watts, and D. Tortorelli), we benchmarked Gaussian process, sparse GP, deep neural network, and deep variational latent variable constitutive surrogates to capture complex nonlinear 3D homogenized stress–strain responses.
-              </p>
-              <div class="card-links">
-                <button class="pill-link" type="button" data-bibtex="feng2023dissertation">Dissertation BibTeX</button>
-                <a class="pill-link" href="#publications">Dissertation Details</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 4 (NEW: Ph.D. Dissertation — 3D Metamaterial Bloch-Wave Stability & Buckling) -->
-          <article class="research-card" data-reveal style="--reveal-delay: 70ms;">
-            <div class="research-figure-frame">
-              <button
-                class="research-figure-btn"
-                type="button"
-                data-full-src="assets/images/schwarz-p-buckling.png"
-                data-title="3D Schwarz-P Metamaterial Bloch-Wave Stability &amp; Buckling Modes"
-                data-alt="3D Schwarz-P periodic metamaterial buckling modes at 10 percent, 20 percent, and 30 percent volume fractions predicted via Bloch-wave stability analysis"
-                data-caption="Nonlinear homogenization and Bloch-wave stability analysis of 3D Schwarz-P periodic metamaterials across 10%, 20%, and 30% volume fractions, identifying critical 1×1×1 short-wavelength microstructural buckling modes under finite compression."
-                aria-label="Enlarge figure: 3D Schwarz-P Metamaterial Bloch-Wave Stability and Buckling Modes"
-              >
-                <img src="assets/images/schwarz-p-buckling.png" alt="3D Schwarz-P periodic metamaterial buckling modes across 10, 20, and 30 percent volume fractions" width="1024" height="576" loading="lazy">
-                <span class="zoom-hint">Click to zoom</span>
-              </button>
-            </div>
-            <div class="research-body">
-              <span class="research-kicker">PH.D. DISSERTATION · MULTISCALE STABILITY · IJNME 2021</span>
-              <h3>Multiscale Buckling &amp; Bloch-Wave Stability of 3D Metamaterials</h3>
-              <p>
-                Under large compressive strains, architected periodic metamaterials can undergo sudden microscopic or macroscopic buckling instabilities that dramatically alter effective stiffness. We extended finite-strain computational homogenization with Bloch-wave bifurcation analysis across 2D periodic composites and 3D Schwarz-P metamaterials (10%–30% volume fractions) to accurately detect critical buckling modes.
-              </p>
-              <div class="card-links">
-                <a class="pill-link" href="https://doi.org/10.1002/nme.6802" target="_blank" rel="noopener">IJNME 2021</a>
-                <button class="pill-link" type="button" data-bibtex="zhang2021homogenization">BibTeX</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 5 -->
-          <article class="research-card" data-reveal>
-            <div class="research-figure-frame">
-              <button
-                class="research-figure-btn"
-                type="button"
-                data-full-src="assets/images/fe2-dnn-homogenization.png"
-                data-title="Data-Driven Finite-Strain FE² Multiscale Homogenization"
-                data-alt="Macroscopic first Piola-Kirchhoff stress contours comparing direct FE2 homogenization against ResNet-1D-CNN deep neural network surrogate"
-                data-caption="Finite-strain multiscale arch benchmark: macroscopic 1st Piola-Kirchhoff stress components predicted by direct FE² computational homogenization (top) vs. our trained ResNet-1D-CNN constitutive surrogate with exact analytical tangent backpropagation (bottom)."
-                aria-label="Enlarge figure: Data-Driven Finite-Strain FE2 Multiscale Homogenization"
-              >
-                <img src="assets/images/fe2-dnn-homogenization.png" alt="Comparison of macroscopic 1st Piola-Kirchhoff stress between direct homogenization and DNN surrogate" width="1024" height="576" loading="lazy">
-                <span class="zoom-hint">Click to zoom</span>
-              </button>
-            </div>
-            <div class="research-body">
-              <span class="research-kicker">MULTISCALE FE² · ANALYTICAL TANGENT · C&amp;S 2022</span>
-              <h3>Data-Driven FE² Analysis with Deep Neural Networks</h3>
-              <p>
-                Direct two-scale FE² simulations solve a nonlinear RVE boundary-value problem at every macroscopic Gauss point and Newton iteration. We engineered a ResNet-1D-CNN constitutive surrogate with exact analytical layer-by-layer material tangent backpropagation (&lt;10⁻⁸ error vs. finite differences), preserving quadratic Newton–Raphson convergence inside nonlinear FE solvers.
-              </p>
-              <div class="card-links">
-                <a class="pill-link" href="https://doi.org/10.1016/j.compstruc.2022.106742" target="_blank" rel="noopener">C&amp;S 2022</a>
-                <a class="pill-link" href="https://github.com/nfeng2022/Machine-Learning-Surrogate-for-Multiscale-Analysis" target="_blank" rel="noopener">GitHub Code</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 6 -->
-          <article class="research-card" data-reveal style="--reveal-delay: 70ms;">
-            <div class="research-figure-frame">
-              <button
-                class="research-figure-btn"
-                type="button"
-                data-full-src="assets/images/stochastic-fem.png"
-                data-title="Stochastic Finite Element Analysis in Nonlinear Continuum Mechanics"
-                data-alt="Deterministic damage contour compared with isotropic and anisotropic stochastic mean damage fields on a perforated plate"
-                data-caption="Stochastic nonlocal damage analysis of a perforated plate under tension: deterministic damage field (a) compared with stochastic means under isotropic (b) and anisotropic (c) spatial material random fields."
-                aria-label="Enlarge figure: Stochastic Finite Element Analysis in Nonlinear Continuum Mechanics"
-              >
-                <img src="assets/images/stochastic-fem.png" alt="Deterministic vs isotropic and anisotropic stochastic mean damage contours in a perforated plate" width="1024" height="576" loading="lazy">
-                <span class="zoom-hint">Click to zoom</span>
-              </button>
-            </div>
-            <div class="research-body">
-              <span class="research-kicker">STOCHASTIC FEM · PINNs · 2021–2026</span>
-              <h3>Stochastic Mechanics, Neural Dynamics &amp; Physics-Informed Inversion</h3>
-              <p>
-                Evaluated polynomial chaos and stochastic finite-element expansions across hyperelasticity, elastoplasticity, and nonlocal damage models; proposed lightweight sparse convolutional neural networks for nonlinear structural dynamics; and applied physics-informed neural networks (PINNs) to multiscale carbon emission source inversion for road infrastructure.
-              </p>
-              <div class="card-links">
-                <a class="pill-link" href="https://doi.org/10.1016/j.compstruc.2020.106408" target="_blank" rel="noopener">C&amp;S 2021</a>
-                <a class="pill-link" href="https://arxiv.org/abs/2111.02784" target="_blank" rel="noopener">arXiv:2111.02784</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Publications -->
-    <section class="section" id="publications">
-      <div class="container">
-        <div class="section-header" data-reveal>
-          <div>
-            <h2 class="section-title">Publications &amp; Preprints</h2>
+            <h2 class="section-title">Research &amp; Publications</h2>
             <p class="section-desc">
-              Full citation metrics and up-to-date publication records are also available on <a href="https://scholar.google.com/citations?user=KtpcYwgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.
+              Publications, preprints, and doctoral research paired with representative visual results and interactive simulations. Click any figure to enlarge; citation metrics are maintained on <a href="https://scholar.google.com/citations?user=KtpcYwgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.
             </p>
           </div>
         </div>
@@ -464,144 +258,372 @@
         </div>
 
         <ol class="pub-list">
+          <!-- 1. 2026 Journal of Cleaner Production (Under Review) -->
           <li class="pub-item" data-category="preprint" data-reveal>
             <div class="pub-year">2026</div>
-            <div>
+            <div class="pub-content">
               <div class="pub-top">
-                <span class="pub-badge badge-review">Under Review</span>
+                <div class="pub-badges">
+                  <span class="pub-badge badge-review">Under Review</span>
+                </div>
               </div>
               <h3 class="pub-title">Multiscale Carbon Emission Source Inversion via Physics-Informed Neural Networks for Road Infrastructure</h3>
               <p class="pub-authors"><strong>Nan Feng</strong>, Linglong Mu, Jing Hu</p>
               <p class="pub-venue">Under review in <em>Journal of Cleaner Production</em>, 2026.</p>
+              <p class="pub-summary">
+                Formulates a physics-informed neural network (PINN) inverse framework to identify multiscale carbon emission sources across road infrastructure systems from sparse environmental measurements.
+              </p>
               <div class="card-links">
                 <button class="pill-link" type="button" data-bibtex="feng2026carbon">BibTeX</button>
               </div>
             </div>
           </li>
 
+          <!-- 2. 2026 SIAM JUQ / arXiv:2605.03710 (With VBI figure) -->
           <li class="pub-item" data-category="preprint" data-reveal>
             <div class="pub-year">2026</div>
-            <div>
+            <div class="pub-content">
               <div class="pub-top">
-                <span class="pub-badge badge-review">Under Review · arXiv</span>
+                <div class="pub-badges">
+                  <span class="pub-badge badge-review">Under Review · arXiv</span>
+                </div>
               </div>
               <h3 class="pub-title">Amortized Variational Inference for Joint Posterior and Predictive Distributions in Bayesian Uncertainty Quantification</h3>
               <p class="pub-authors"><strong>Nan Feng</strong>, Xun Huan</p>
               <p class="pub-venue"><em>arXiv preprint arXiv:2605.03710</em> (2026); under review in <em>SIAM Journal on Uncertainty Quantification</em>.</p>
+              <p class="pub-summary">
+                Introduces a joint amortized variational Bayesian framework backed by an in-house differentiable TensorFlow FEM solver, shifting heavy PDE-constrained Bayesian computation offline so unobservable interior stresses can be predicted from noisy sensor measurements in milliseconds.
+              </p>
               <div class="card-links">
                 <a class="pill-link" href="https://arxiv.org/abs/2605.03710" target="_blank" rel="noopener">arXiv</a>
                 <a class="pill-link" href="https://arxiv.org/pdf/2605.03710" target="_blank" rel="noopener">PDF</a>
                 <a class="pill-link" href="https://github.com/nfeng2022/Variational-Bayesian-Inference-for-Computational-Mechanics" target="_blank" rel="noopener">Code</a>
                 <button class="pill-link" type="button" data-bibtex="feng2026amortized">BibTeX</button>
               </div>
+
+              <div class="pub-media">
+                <figure class="pub-figure-wrap">
+                  <button
+                    class="research-figure-btn"
+                    type="button"
+                    data-full-src="assets/images/vbi-posterior-stress.png"
+                    data-title="Amortized Variational Bayesian Inference for Stress Prediction"
+                    data-alt="Comparison of predicted mean von Mises stress surfaces from proposed amortized VBI, classical two-stage VI, and reference solution"
+                    data-caption="Cook's membrane benchmark: posterior-predictive mean internal von Mises stress surfaces across noisy tip-displacement observations (Proposed Joint Amortized VBI vs. Classical Two-Stage Method vs. Reference)."
+                    aria-label="Enlarge figure: Amortized Variational Bayesian Inference for Stress Prediction"
+                  >
+                    <img src="assets/images/vbi-posterior-stress.png" alt="Predicted mean von Mises stress surfaces comparing proposed amortized VBI, classical method, and reference" width="1200" height="638" loading="lazy">
+                    <span class="zoom-hint">Click to zoom</span>
+                  </button>
+                  <figcaption class="pub-figure-caption">
+                    Cook's membrane benchmark: predicted posterior-predictive mean von Mises stress surfaces from sparse, noisy displacement readings—proposed joint amortized VBI closely matches the reference where classical two-stage VI degrades.
+                  </figcaption>
+                </figure>
+              </div>
             </div>
           </li>
 
+          <!-- 3. 2025 IJNME Robust Topology Optimization (Interactive 3-View Switcher: Live 3D / 3D Final / 2D Block) -->
           <li class="pub-item" data-category="journal" data-reveal>
             <div class="pub-year">2025</div>
-            <div>
+            <div class="pub-content">
               <div class="pub-top">
-                <span class="pub-badge badge-journal">Journal Article</span>
+                <div class="pub-badges">
+                  <span class="pub-badge badge-journal">Journal Article</span>
+                </div>
+                <span class="live-badge" id="rto-live-badge">
+                  <span class="live-badge-dot" aria-hidden="true"></span>
+                  <span class="live-badge-text">Live 3D Evolution</span>
+                </span>
               </div>
               <h3 class="pub-title">Finite Strain Robust Topology Optimization Considering Multiple Uncertainties</h3>
               <p class="pub-authors"><strong>Nan Feng</strong>, Guodong Zhang, Kapil Khandelwal</p>
               <p class="pub-venue"><em>International Journal for Numerical Methods in Engineering</em>, 126 (2025): e70143.</p>
+              <p class="pub-summary">
+                Formulates a coupled finite-strain hyperelastic FEA, second-order stochastic perturbation UQ, and exact adjoint sensitivity framework under simultaneous loading, material, and geometric uncertainties—extended to 3D with a multi-threaded C++17 Element-Galerkin Geometric Multigrid engine scaling past 610k DOFs in under 4 GB RAM.
+              </p>
               <div class="card-links">
                 <a class="pill-link" href="https://doi.org/10.1002/nme.70143" target="_blank" rel="noopener">DOI</a>
-                <a class="pill-link" href="https://github.com/nfeng2022/Finite-Strain-Robust-Topology-Optimization" target="_blank" rel="noopener">2D Code</a>
                 <a class="pill-link" href="https://github.com/nfeng2022/3D-Finite-Strain-Robust-Topology-Optimization" target="_blank" rel="noopener">3D C++17 Code</a>
+                <a class="pill-link" href="https://github.com/nfeng2022/Finite-Strain-Robust-Topology-Optimization" target="_blank" rel="noopener">2D Python Code</a>
                 <button class="pill-link" type="button" data-bibtex="feng2025rto">BibTeX</button>
+              </div>
+
+              <div class="pub-media">
+                <div class="media-switcher" role="group" aria-label="Switch robust topology optimization figure view">
+                  <button class="media-tab active" type="button" data-rto-view="anim3d" aria-pressed="true">Live 3D Evolution</button>
+                  <button class="media-tab" type="button" data-rto-view="final3d" aria-pressed="false">3D Converged</button>
+                  <button class="media-tab" type="button" data-rto-view="block2d" aria-pressed="false">2D Benchmark</button>
+                </div>
+                <figure class="pub-figure-wrap">
+                  <button
+                    class="research-figure-btn"
+                    id="rto-figure-btn"
+                    type="button"
+                    data-full-src="assets/images/rto-3d-column-anim.gif"
+                    data-title="3D Finite-Strain Robust Topology Optimization — Live Evolution (40×40×120 C++17 GMG)"
+                    data-alt="Animated comparison of deterministic vs robust 3D finite-strain topology optimization of a pinned column"
+                    data-caption="Live optimization evolution of a 3D pinned column (192,000 H8 elements, 610,203 DOFs via C++17 Geometric Multigrid). Unlike the solid deterministic column, the robust design evolves a hollow braced lattice that resists buckling under uncertainty."
+                    aria-label="Enlarge figure: Finite Strain Robust Topology Optimization"
+                  >
+                    <img
+                      id="rto-figure-img"
+                      src="assets/images/rto-3d-column-anim.gif"
+                      alt="Animated comparison of deterministic vs robust 3D finite-strain topology optimization of a pinned column"
+                      width="1030"
+                      height="423"
+                      loading="lazy"
+                    >
+                    <span class="zoom-hint">Click to zoom</span>
+                  </button>
+                  <figcaption class="pub-figure-caption" id="rto-figure-caption">
+                    Live optimization evolution of a 3D pinned column (192,000 H8 elements, 610,203 DOFs via C++17 Geometric Multigrid). Unlike the solid deterministic column, the robust design evolves a hollow braced lattice that resists buckling under uncertainty.
+                  </figcaption>
+                </figure>
               </div>
             </div>
           </li>
 
+          <!-- 4. 2023 Ph.D. Dissertation (2-Up 3D Schwarz-P Metamaterials Showcase!) -->
           <li class="pub-item" data-category="thesis" data-reveal>
             <div class="pub-year">2023</div>
-            <div>
+            <div class="pub-content">
               <div class="pub-top">
-                <span class="pub-badge badge-thesis">Ph.D. Dissertation</span>
+                <div class="pub-badges">
+                  <span class="pub-badge badge-thesis">Ph.D. Dissertation</span>
+                </div>
               </div>
               <h3 class="pub-title">Applications of Stochastic Methods and Machine Learning Techniques in Computational Mechanics and Topology Optimization</h3>
               <p class="pub-authors"><strong>Nan Feng</strong></p>
-              <p class="pub-venue">Doctoral Dissertation, <em>University of Notre Dame</em> (2023). Advised by Dr. Kapil Khandelwal. Covers stochastic FEM, data-driven FE², robust topology optimization, and 3D nonlinear homogenization &amp; Bloch-wave stability of periodic Schwarz-P metamaterials.</p>
+              <p class="pub-venue">Doctoral Dissertation, <em>University of Notre Dame</em> (2023). Advised by Dr. Kapil Khandelwal.</p>
+              <p class="pub-summary">
+                Unifies stochastic finite elements, robust topology optimization, and data-driven multiscale modeling—including <strong>3D finite-strain nonlinear homogenization</strong> (benchmarking GP, sparse GP, DNN, and deep variational latent variable surrogates) and <strong>Bloch-wave buckling stability analysis of 3D periodic Schwarz-P metamaterials</strong> (with K. Khandelwal, S. Watts, and D. Tortorelli).
+              </p>
               <div class="card-links">
                 <a class="pill-link" href="https://scholar.google.com/citations?user=KtpcYwgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
                 <button class="pill-link" type="button" data-bibtex="feng2023dissertation">BibTeX</button>
               </div>
+
+              <div class="pub-media">
+                <div class="pub-media-grid">
+                  <figure class="pub-figure-wrap">
+                    <button
+                      class="research-figure-btn"
+                      type="button"
+                      data-full-src="assets/images/schwarz-p-metamaterial.png"
+                      data-title="3D Finite-Strain Data-Driven Homogenization of Schwarz-P Metamaterials"
+                      data-alt="Periodic 3D Schwarz-P metamaterial microstructure, reference and deformed unit cell, and macroscopic stress-strain curves comparing GP, SGP, DNN, and latent variable models"
+                      data-caption="3D finite-strain data-driven homogenization of periodic Schwarz-P metamaterials: reference and deformed unit cell configurations alongside macroscopic stress–strain predictions comparing GP, sparse GP, neural network, and deep variational latent variable surrogates."
+                      aria-label="Enlarge figure: 3D Finite-Strain Homogenization of Schwarz-P Metamaterials"
+                    >
+                      <img src="assets/images/schwarz-p-metamaterial.png" alt="3D Schwarz-P periodic metamaterial unit cell homogenization and ML constitutive surrogate curves" width="1024" height="343" loading="lazy">
+                      <span class="zoom-hint">Click to zoom</span>
+                    </button>
+                    <figcaption class="pub-figure-caption">
+                      3D Schwarz-P periodic metamaterial unit cell homogenization and ML constitutive surrogate comparison (GP, SGP, DNN, and latent variable models).
+                    </figcaption>
+                  </figure>
+
+                  <figure class="pub-figure-wrap">
+                    <button
+                      class="research-figure-btn"
+                      type="button"
+                      data-full-src="assets/images/schwarz-p-buckling.png"
+                      data-title="3D Schwarz-P Metamaterial Bloch-Wave Stability &amp; Buckling Modes"
+                      data-alt="3D Schwarz-P periodic metamaterial buckling modes across 10 percent, 20 percent, and 30 percent volume fractions using Bloch-wave analysis"
+                      data-caption="Nonlinear homogenization and Bloch-wave stability analysis of 3D Schwarz-P periodic metamaterials across 10%, 20%, and 30% volume fractions, revealing 1×1×1 short-wavelength buckling modes under finite compression."
+                      aria-label="Enlarge figure: 3D Schwarz-P Metamaterial Bloch-Wave Buckling Modes"
+                    >
+                      <img src="assets/images/schwarz-p-buckling.png" alt="3D Schwarz-P periodic metamaterial buckling modes at 10, 20, and 30 percent volume fractions" width="1024" height="576" loading="lazy">
+                      <span class="zoom-hint">Click to zoom</span>
+                    </button>
+                    <figcaption class="pub-figure-caption">
+                      Bloch-wave buckling stability of 3D Schwarz-P metamaterials across 10%, 20%, and 30% volume fractions (1×1×1 short-wavelength modes).
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
             </div>
           </li>
 
+          <!-- 5. 2022 Computers & Structures FE2 DNN -->
           <li class="pub-item" data-category="journal" data-reveal>
             <div class="pub-year">2022</div>
-            <div>
+            <div class="pub-content">
               <div class="pub-top">
-                <span class="pub-badge badge-journal">Journal Article</span>
+                <div class="pub-badges">
+                  <span class="pub-badge badge-journal">Journal Article</span>
+                </div>
               </div>
               <h3 class="pub-title">Finite strain FE² analysis with data-driven homogenization using deep neural networks</h3>
               <p class="pub-authors"><strong>Nan Feng</strong>, Guodong Zhang, Kapil Khandelwal</p>
               <p class="pub-venue"><em>Computers &amp; Structures</em>, 263 (2022): 106742.</p>
+              <p class="pub-summary">
+                Replaces expensive nested RVE solves inside finite-strain FE² simulations with a trained ResNet-1D-CNN constitutive surrogate featuring exact analytical layer-by-layer tangent backpropagation (&lt;10⁻⁸ error vs. finite differences), preserving quadratic Newton–Raphson convergence.
+              </p>
               <div class="card-links">
                 <a class="pill-link" href="https://doi.org/10.1016/j.compstruc.2022.106742" target="_blank" rel="noopener">DOI</a>
                 <a class="pill-link" href="https://github.com/nfeng2022/Machine-Learning-Surrogate-for-Multiscale-Analysis" target="_blank" rel="noopener">Code</a>
                 <button class="pill-link" type="button" data-bibtex="feng2022fe2">BibTeX</button>
               </div>
+
+              <div class="pub-media">
+                <figure class="pub-figure-wrap">
+                  <button
+                    class="research-figure-btn"
+                    type="button"
+                    data-full-src="assets/images/fe2-dnn-homogenization.png"
+                    data-title="Data-Driven Finite-Strain FE² Multiscale Homogenization"
+                    data-alt="Macroscopic 1st Piola-Kirchhoff stress contours comparing direct FE2 homogenization against ResNet-1D-CNN deep neural network surrogate"
+                    data-caption="Finite-strain multiscale arch benchmark: macroscopic 1st Piola-Kirchhoff stress components predicted by direct FE² computational homogenization (top) vs. our trained ResNet-1D-CNN constitutive surrogate with exact analytical tangent backpropagation (bottom)."
+                    aria-label="Enlarge figure: Data-Driven Finite-Strain FE2 Multiscale Homogenization"
+                  >
+                    <img src="assets/images/fe2-dnn-homogenization.png" alt="Comparison of macroscopic 1st Piola-Kirchhoff stress between direct homogenization and DNN surrogate" width="1024" height="576" loading="lazy">
+                    <span class="zoom-hint">Click to zoom</span>
+                  </button>
+                  <figcaption class="pub-figure-caption">
+                    Macroscopic 1st Piola–Kirchhoff stress components on a finite-strain multiscale arch: direct FE² homogenization (top) vs. data-driven ResNet-1D-CNN surrogate (bottom).
+                  </figcaption>
+                </figure>
+              </div>
             </div>
           </li>
 
+          <!-- 6. 2021 IJNME Multiscale Stability Analysis (Restored Original Figure!) -->
           <li class="pub-item" data-category="journal" data-reveal>
             <div class="pub-year">2021</div>
-            <div>
+            <div class="pub-content">
               <div class="pub-top">
-                <span class="pub-badge badge-journal">Journal Article</span>
+                <div class="pub-badges">
+                  <span class="pub-badge badge-journal">Journal Article</span>
+                </div>
               </div>
               <h3 class="pub-title">A computational framework for homogenization and multiscale stability analyses of nonlinear periodic materials</h3>
               <p class="pub-authors">Guodong Zhang, <strong>Nan Feng</strong>, Kapil Khandelwal</p>
               <p class="pub-venue"><em>International Journal for Numerical Methods in Engineering</em>, 122 (2021): 6527–6575.</p>
+              <p class="pub-summary">
+                Develops a unified finite-strain computational homogenization and Bloch–Floquet stability framework to detect both microscopic (short-wavelength) and macroscopic (long-wavelength) buckling bifurcations in nonlinear periodic composites and architected metamaterials.
+              </p>
               <div class="card-links">
                 <a class="pill-link" href="https://doi.org/10.1002/nme.6802" target="_blank" rel="noopener">DOI</a>
                 <button class="pill-link" type="button" data-bibtex="zhang2021homogenization">BibTeX</button>
               </div>
+
+              <div class="pub-media">
+                <figure class="pub-figure-wrap">
+                  <button
+                    class="research-figure-btn"
+                    type="button"
+                    data-full-src="assets/images/multiscale-stability.png"
+                    data-title="Multiscale Stability Analysis &amp; 2×2 Buckling Mode of Nonlinear Periodic Metamaterials"
+                    data-alt="Stability functional beta_k contour over wave-vector space showing critical point at (0.5, 0.5) and corresponding 2x2 periodic buckling mode"
+                    data-caption="Multiscale stability analysis of a nonlinear periodic metamaterial: stability functional β_k contour over wave-vector space identifying loss of stability at (0.5, 0.5) and the resulting 2×2 microscopic buckling mode."
+                    aria-label="Enlarge figure: Multiscale Stability Analysis of Nonlinear Periodic Metamaterials"
+                  >
+                    <img src="assets/images/multiscale-stability.png" alt="Stability functional contour and 2x2 buckling mode for nonlinear periodic metamaterial" width="1024" height="576" loading="lazy">
+                    <span class="zoom-hint">Click to zoom</span>
+                  </button>
+                  <figcaption class="pub-figure-caption">
+                    Bloch-wave stability functional β<sub>k</sub> across wave-vector space detecting critical instability at (0.5, 0.5) and the corresponding 2×2 periodic buckling mode.
+                  </figcaption>
+                </figure>
+              </div>
             </div>
           </li>
 
+          <!-- 7. 2021 arXiv Sparse Neural Network in Structural Dynamics (Restored Original Figure!) -->
           <li class="pub-item" data-category="preprint" data-reveal>
             <div class="pub-year">2021</div>
-            <div>
+            <div class="pub-content">
               <div class="pub-top">
-                <span class="pub-badge badge-preprint">Preprint · arXiv</span>
+                <div class="pub-badges">
+                  <span class="pub-badge badge-preprint">Preprint · arXiv</span>
+                </div>
               </div>
               <h3 class="pub-title">On the Application of Data-Driven Deep Neural Networks in Linear and Nonlinear Structural Dynamics</h3>
               <p class="pub-authors"><strong>Nan Feng</strong>, Guodong Zhang, Kapil Khandelwal</p>
               <p class="pub-venue"><em>arXiv preprint arXiv:2111.02784</em>, 2021.</p>
+              <p class="pub-summary">
+                Proposes a lightweight sparse deep neural network combining 1D convolutional layers, batch normalization, and a sparsely connected output layer to dramatically cut parameter counts while accurately predicting long-horizon time histories of linear and nonlinear dynamic systems.
+              </p>
               <div class="card-links">
                 <a class="pill-link" href="https://arxiv.org/abs/2111.02784" target="_blank" rel="noopener">arXiv</a>
                 <a class="pill-link" href="https://doi.org/10.48550/arXiv.2111.02784" target="_blank" rel="noopener">DOI</a>
                 <button class="pill-link" type="button" data-bibtex="feng2021dynamics">BibTeX</button>
               </div>
+
+              <div class="pub-media">
+                <figure class="pub-figure-wrap">
+                  <button
+                    class="research-figure-btn"
+                    type="button"
+                    data-full-src="assets/images/sparse-dnn-dynamics.png"
+                    data-title="Lightweight Sparse Deep Neural Network Architecture for Structural Dynamics"
+                    data-alt="Architecture diagram of lightweight sparse convolutional neural network with batch normalization and sparse connection output layer for structural dynamics"
+                    data-caption="Lightweight sparse neural network architecture composed of equal-padded 1D convolutional layers, batch normalization, and a sparsely connected (SC) output layer designed for fast, accurate time-series response prediction in linear and nonlinear structural dynamics."
+                    aria-label="Enlarge figure: Sparse Deep Neural Network Architecture for Structural Dynamics"
+                  >
+                    <img src="assets/images/sparse-dnn-dynamics.png" alt="Sparse deep neural network architecture diagram for linear and nonlinear structural dynamics" width="1024" height="576" loading="lazy">
+                    <span class="zoom-hint">Click to zoom</span>
+                  </button>
+                  <figcaption class="pub-figure-caption">
+                    Lightweight sparse convolutional neural network architecture (CONV + Batch Normalization + Sparsely Connected output layer) for linear and nonlinear structural dynamics.
+                  </figcaption>
+                </figure>
+              </div>
             </div>
           </li>
 
+          <!-- 8. 2021 Computers & Structures Stochastic FEM -->
           <li class="pub-item" data-category="journal" data-reveal>
             <div class="pub-year">2021</div>
-            <div>
+            <div class="pub-content">
               <div class="pub-top">
-                <span class="pub-badge badge-journal">Journal Article</span>
+                <div class="pub-badges">
+                  <span class="pub-badge badge-journal">Journal Article</span>
+                </div>
               </div>
               <h3 class="pub-title">On the performance evaluation of stochastic finite elements in linear and nonlinear problems</h3>
               <p class="pub-authors"><strong>Nan Feng</strong>, Guodong Zhang, Kapil Khandelwal</p>
               <p class="pub-venue"><em>Computers &amp; Structures</em>, 243 (2021): 106408.</p>
+              <p class="pub-summary">
+                Systematically benchmarks intrusive and non-intrusive stochastic finite element expansions across hyperelasticity, elastoplasticity, and nonlocal damage continuum structures subjected to isotropic and anisotropic spatial material uncertainties.
+              </p>
               <div class="card-links">
                 <a class="pill-link" href="https://doi.org/10.1016/j.compstruc.2020.106408" target="_blank" rel="noopener">DOI</a>
                 <button class="pill-link" type="button" data-bibtex="feng2021sfea">BibTeX</button>
               </div>
+
+              <div class="pub-media">
+                <figure class="pub-figure-wrap">
+                  <button
+                    class="research-figure-btn"
+                    type="button"
+                    data-full-src="assets/images/stochastic-fem.png"
+                    data-title="Stochastic Finite Element Analysis in Nonlinear Continuum Mechanics"
+                    data-alt="Deterministic damage contour compared with isotropic and anisotropic stochastic mean damage fields on a perforated plate"
+                    data-caption="Stochastic nonlocal damage analysis of a perforated plate under tension: deterministic damage field (a) compared with stochastic means under isotropic (b) and anisotropic (c) spatial material random fields."
+                    aria-label="Enlarge figure: Stochastic Finite Element Analysis in Nonlinear Continuum Mechanics"
+                  >
+                    <img src="assets/images/stochastic-fem.png" alt="Deterministic vs isotropic and anisotropic stochastic mean damage contours in a perforated plate" width="1024" height="576" loading="lazy">
+                    <span class="zoom-hint">Click to zoom</span>
+                  </button>
+                  <figcaption class="pub-figure-caption">
+                    Nonlocal damage in a perforated plate under tension: deterministic localization (a) compared against stochastic mean fields for isotropic (b) and anisotropic (c) random material fields.
+                  </figcaption>
+                </figure>
+              </div>
             </div>
           </li>
 
+          <!-- 9. 2013 Subgrading Engineering -->
           <li class="pub-item" data-category="journal" data-reveal>
             <div class="pub-year">2013</div>
-            <div>
+            <div class="pub-content">
               <div class="pub-top">
-                <span class="pub-badge badge-journal">Journal Article</span>
+                <div class="pub-badges">
+                  <span class="pub-badge badge-journal">Journal Article</span>
+                </div>
               </div>
               <h3 class="pub-title">Study on Lasting Performance of Thermal Insulation Material in Sulphate Environment</h3>
               <p class="pub-authors">Zengxin Liu, Wentao Wang, Ruiling Feng, <strong>Nan Feng</strong>, Hongliang Tu, Tao Liu</p>
@@ -616,7 +638,7 @@
     </section>
 
     <!-- Open-Source Software -->
-    <section class="section section-subtle" id="software">
+    <section class="section" id="software">
       <div class="container">
         <div class="section-header" data-reveal>
           <div>
@@ -800,7 +822,7 @@
     </section>
 
     <!-- Experience, Education & Skills -->
-    <section class="section" id="experience">
+    <section class="section section-subtle" id="experience">
       <div class="container">
         <div class="section-header" data-reveal>
           <div>
@@ -897,7 +919,7 @@
     </section>
 
     <!-- Honors, Talks & Service -->
-    <section class="section section-subtle" id="recognition">
+    <section class="section" id="recognition">
       <div class="container">
         <div class="section-header" data-reveal>
           <div>
@@ -975,7 +997,7 @@
     </section>
 
     <!-- Contact -->
-    <section class="section" id="contact">
+    <section class="section section-subtle" id="contact">
       <div class="container">
         <div class="contact-card" data-reveal>
           <div>
