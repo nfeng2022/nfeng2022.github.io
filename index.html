@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nan Feng, Ph.D. — Computational Mechanics, Uncertainty Quantification &amp; Scientific ML</title>
-  <meta name="description" content="Personal website of Nan Feng, Ph.D. — Research Fellow at the University of Michigan specializing in computational mechanics, uncertainty quantification, variational Bayesian inference, robust topology optimization, and scientific machine learning.">
+  <meta name="description" content="Personal website of Nan Feng, Ph.D. — Research Fellow at the University of Michigan specializing in computational mechanics, uncertainty quantification, variational Bayesian inference, 3D metamaterial homogenization, robust topology optimization, and scientific machine learning.">
   <meta name="author" content="Nan Feng">
   <link rel="canonical" href="https://nfeng2022.github.io/">
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nan Feng, Ph.D. — Computational Mechanics &amp; Scientific Machine Learning">
-  <meta property="og:description" content="Research Fellow at the University of Michigan. Accelerating nonlinear finite-element analysis, multiscale homogenization, uncertainty quantification, and robust topology optimization with scientific ML and HPC.">
+  <meta property="og:description" content="Research Fellow at the University of Michigan. Accelerating nonlinear finite-element analysis, 3D metamaterial homogenization, uncertainty quantification, and robust topology optimization with scientific ML and HPC.">
   <meta property="og:url" content="https://nfeng2022.github.io/">
   <meta property="og:image" content="https://nfeng2022.github.io/assets/images/headshot.jpg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Nan Feng, Ph.D. — Computational Mechanics &amp; Scientific ML">
-  <meta name="twitter:description" content="Research Fellow at the University of Michigan working on variational Bayesian inference, differentiable FEM, multiscale modeling, and robust topology optimization.">
+  <meta name="twitter:description" content="Research Fellow at the University of Michigan working on variational Bayesian inference, differentiable FEM, 3D metamaterial homogenization, and robust topology optimization.">
 
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 
@@ -72,6 +72,7 @@
       "Uncertainty Quantification",
       "Variational Bayesian Inference",
       "Scientific Machine Learning",
+      "3D Metamaterial Homogenization",
       "Finite Element Analysis",
       "Robust Topology Optimization",
       "Multiscale Homogenization"
@@ -126,14 +127,16 @@
         </button>
       </nav>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content">
     <!-- Hero -->
     <section class="hero" id="top">
+      <div class="hero-mesh-bg" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-grid">
-          <div>
+          <div class="hero-stagger">
             <p class="hero-eyebrow">
               <span class="status-dot" aria-hidden="true"></span>
               <span>Research Fellow · University of Michigan, Ann Arbor</span>
@@ -141,7 +144,7 @@
             <h1>Nan Feng, Ph.D.</h1>
             <p class="hero-subtitle">Computational Mechanics · Uncertainty Quantification · Scientific ML</p>
             <p class="hero-lead">
-              I build physics-informed machine learning models, Bayesian inference methods, and high-performance finite-element solvers that make simulating and designing complex mechanical structures dramatically faster—even when loads, materials, or manufacturing conditions are uncertain.
+              I build physics-informed machine learning models, Bayesian inference methods, and high-performance finite-element solvers that make simulating and designing complex 2D/3D structures and architected metamaterials dramatically faster—even when loads, materials, or manufacturing conditions are uncertain.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="assets/Nan_Feng_CV.pdf" target="_blank" rel="noopener">
@@ -165,12 +168,12 @@
             </div>
           </div>
 
-          <div class="hero-portrait-wrap">
+          <div class="hero-portrait-wrap hero-stagger-2">
             <img class="hero-portrait" src="assets/images/headshot.jpg" alt="Portrait of Nan Feng" width="184" height="184" fetchpriority="high">
           </div>
         </div>
 
-        <div class="facts-strip" aria-label="Profile overview">
+        <div class="facts-strip hero-stagger-3" aria-label="Profile overview">
           <div class="fact-item">
             <span class="fact-label">Current Role</span>
             <span class="fact-value">Research Fellow</span>
@@ -198,33 +201,33 @@
     <!-- About -->
     <section class="section" id="about">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <div>
             <h2 class="section-title">About</h2>
           </div>
         </div>
 
         <div class="about-content">
-          <div class="about-prose">
+          <div class="about-prose" data-reveal>
             <p>
               I am a Postdoctoral Research Fellow in the Department of Mechanical Engineering at the <strong>University of Michigan</strong>, working with <a href="https://me.engin.umich.edu/people/faculty/xun-huan/" target="_blank" rel="noopener">Prof. Xun Huan</a> on amortized variational Bayesian inference and differentiable finite-element solvers for inverse problems in solid mechanics. I received my Ph.D. in Civil Engineering (Computational Mechanics) from the <strong>University of Notre Dame</strong> in May 2023 under the advisement of <a href="https://sites.google.com/view/cpssl/home" target="_blank" rel="noopener">Prof. Kapil Khandelwal</a>, following earlier research at <strong>Tongji University</strong> and a B.Eng. from <strong>Beijing Jiaotong University</strong>.
             </p>
             <p>
-              Across nearly a decade of research and computational software engineering, my goal has been to bridge high-fidelity continuum physics with modern machine learning and probabilistic computing. Real-world engineering structures—from architected metamaterials to large-scale infrastructure—operate under uncertain loads, variable material properties, and manufacturing imperfections. By pairing exact analytical sensitivities and differentiable PDE solvers with neural surrogates and stochastic methods, my work accelerates complex nonlinear simulations by orders of magnitude without sacrificing physical rigor.
+              Across nearly a decade of research and computational software engineering, my goal has been to bridge high-fidelity continuum physics with modern machine learning and probabilistic computing. From <strong>3D nonlinear homogenization and buckling stability of periodic Schwarz-P metamaterials</strong> in my Ph.D. dissertation to <strong>3D C++17 robust topology optimization</strong> and <strong>differentiable Bayesian FEM</strong>, my work accelerates complex nonlinear simulations by orders of magnitude without sacrificing physical rigor.
             </p>
             <p>
               I welcome inquiries regarding <strong>industry R&amp;D opportunities</strong> (scientific machine learning, computational mechanics, simulation/CAE, and applied research) as well as <strong>academic and interdisciplinary collaborations</strong>.
             </p>
           </div>
 
-          <aside class="focus-card" aria-label="Core research directions">
+          <aside class="focus-card" aria-label="Core research directions" data-reveal style="--reveal-delay: 80ms;">
             <h3>Core Focus Areas</h3>
             <ul class="focus-list">
               <li>Amortized Variational Bayesian Inference &amp; Differentiable FEM</li>
               <li>2D &amp; 3D Finite-Strain Robust Topology Optimization</li>
-              <li>Data-Driven Multiscale Homogenization (FE²) &amp; Metamaterials</li>
-              <li>Uncertainty Quantification &amp; Stochastic Finite Elements</li>
-              <li>Physics-Informed Neural Networks &amp; Inverse Problems</li>
+              <li>3D Nonlinear Homogenization &amp; Stability of Periodic Metamaterials</li>
+              <li>Data-Driven FE² Surrogates with Analytical Tangents</li>
+              <li>Uncertainty Quantification, Stochastic FEM &amp; PINNs</li>
               <li>High-Performance C++17 &amp; Python Scientific Solvers</li>
             </ul>
           </aside>
@@ -235,16 +238,16 @@
     <!-- Research Highlights -->
     <section class="section section-subtle" id="research">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <div>
             <h2 class="section-title">Research Highlights</h2>
-            <p class="section-desc">Representative problems spanning probabilistic inverse mechanics, uncertainty-aware structural design, and data-driven multiscale simulation. Click any figure to enlarge.</p>
+            <p class="section-desc">Representative work spanning probabilistic inverse mechanics, live 3D robust topology optimization, 3D metamaterial homogenization &amp; buckling stability, and stochastic multiscale simulation. Click any figure to enlarge.</p>
           </div>
         </div>
 
         <div class="research-grid">
           <!-- Card 1 -->
-          <article class="research-card">
+          <article class="research-card" data-reveal>
             <div class="research-figure-frame">
               <button
                 class="research-figure-btn"
@@ -263,7 +266,7 @@
               <span class="research-kicker">BAYESIAN UQ · DIFFERENTIABLE FEM · 2023–PRESENT</span>
               <h3>Amortized Variational Bayesian Inference for Inverse Mechanics</h3>
               <p>
-                Directly predicting unobservable interior stresses from sparse, noisy sensor measurements typically requires costly online MCMC and forward FEA runs. We developed a joint amortized variational Bayesian framework backed by an in-house differentiable TensorFlow FEM solver, shifting heavy computation offline to deliver accurate posterior-predictive distributions in milliseconds.
+                Predicting unobservable interior stresses from sparse, noisy sensor measurements typically requires costly online MCMC and forward FEA runs. We developed a joint amortized variational Bayesian framework backed by an in-house differentiable TensorFlow FEM solver, shifting heavy computation offline to deliver accurate posterior-predictive distributions in milliseconds.
               </p>
               <div class="card-links">
                 <a class="pill-link" href="https://arxiv.org/abs/2605.03710" target="_blank" rel="noopener">arXiv:2605.03710</a>
@@ -272,38 +275,113 @@
             </div>
           </article>
 
-          <!-- Card 2 -->
-          <article class="research-card">
+          <!-- Card 2 (Live 3D Simulation Animation!) -->
+          <article class="research-card" data-reveal style="--reveal-delay: 70ms;">
             <div class="research-figure-frame">
               <button
                 class="research-figure-btn"
+                id="rto3d-figure-btn"
                 type="button"
-                data-full-src="assets/images/rto-3d-column.png"
+                data-full-src="assets/images/rto-3d-column-anim.gif"
                 data-title="3D Finite-Strain Robust Topology Optimization (40×40×120 C++17 GMG)"
-                data-alt="Deterministic vs robust 3D finite-strain topology optimization of a pinned column with mid-plane cross sections"
-                data-caption="3D pinned column under finite-strain hyperelasticity and spatial material uncertainty (192,000 H8 elements, 610,203 DOFs solved via C++17 Element-Galerkin Geometric Multigrid). The robust topology evolves a hollow braced lattice that resists buckling and material softening."
-                aria-label="Enlarge figure: 3D Finite-Strain Robust Topology Optimization"
+                data-alt="Animated comparison of deterministic vs robust 3D finite-strain topology optimization of a pinned column with mid-plane cross sections"
+                data-caption="Live optimization evolution of a 3D pinned column under finite-strain hyperelasticity and spatial material uncertainty (192,000 H8 elements, 610,203 DOFs via C++17 Element-Galerkin Geometric Multigrid). Unlike the solid deterministic column, the robust topology evolves a hollow braced lattice that resists buckling."
+                aria-label="Enlarge animation: 3D Finite-Strain Robust Topology Optimization"
               >
-                <img src="assets/images/rto-3d-column.png" alt="Deterministic vs robust 3D finite-strain topology optimization of a pinned column with cross-sections" width="1200" height="466" loading="lazy">
+                <img
+                  id="rto3d-figure-img"
+                  src="assets/images/rto-3d-column-anim.gif"
+                  data-anim-src="assets/images/rto-3d-column-anim.gif"
+                  data-static-src="assets/images/rto-3d-column.png"
+                  alt="Animated comparison of deterministic vs robust 3D finite-strain topology optimization of a pinned column"
+                  width="1030"
+                  height="423"
+                  loading="lazy"
+                >
                 <span class="zoom-hint">Click to zoom</span>
               </button>
             </div>
             <div class="research-body">
-              <span class="research-kicker">ROBUST DESIGN · C++17 HPC · IJNME 2025</span>
+              <div class="research-kicker-row">
+                <span class="research-kicker">ROBUST DESIGN · C++17 HPC · IJNME 2025</span>
+                <span class="live-badge" id="rto3d-live-badge">
+                  <span class="live-badge-dot" aria-hidden="true"></span>
+                  <span class="live-badge-text">Live 3D Evolution</span>
+                </span>
+              </div>
               <h3>2D &amp; 3D Finite-Strain Robust Topology Optimization</h3>
               <p>
-                Deterministic nonlinear structural designs can buckle catastrophically under minor load shifts, material variability, or fabrication errors. We formulated a coupled second-order perturbation UQ and exact adjoint sensitivity framework for finite-strain hyperelastic structures, extended to 3D with a multi-threaded C++17 Geometric Multigrid engine scaling past 610k DOFs in under 4 GB RAM.
+                Deterministic nonlinear designs can buckle catastrophically under load shifts, material variability, or fabrication imperfections. We formulated a coupled second-order perturbation UQ and exact adjoint sensitivity framework for finite-strain hyperelastic structures, extended to 3D with a multi-threaded C++17 Geometric Multigrid solver scaling past 610k DOFs in under 4 GB RAM.
               </p>
               <div class="card-links">
+                <button class="pill-link" id="rto3d-anim-toggle" type="button" aria-pressed="true">Final Frame</button>
                 <a class="pill-link" href="https://doi.org/10.1002/nme.70143" target="_blank" rel="noopener">IJNME Paper</a>
-                <a class="pill-link" href="https://github.com/nfeng2022/3D-Finite-Strain-Robust-Topology-Optimization" target="_blank" rel="noopener">3D C++17 Code</a>
-                <a class="pill-link" href="https://github.com/nfeng2022/Finite-Strain-Robust-Topology-Optimization" target="_blank" rel="noopener">2D Python Code</a>
+                <a class="pill-link" href="https://github.com/nfeng2022/3D-Finite-Strain-Robust-Topology-Optimization" target="_blank" rel="noopener">3D C++17</a>
+                <a class="pill-link" href="https://github.com/nfeng2022/Finite-Strain-Robust-Topology-Optimization" target="_blank" rel="noopener">2D Python</a>
               </div>
             </div>
           </article>
 
-          <!-- Card 3 -->
-          <article class="research-card">
+          <!-- Card 3 (NEW: Ph.D. Dissertation — 3D Homogenization of Periodic Metamaterials) -->
+          <article class="research-card" data-reveal>
+            <div class="research-figure-frame">
+              <button
+                class="research-figure-btn"
+                type="button"
+                data-full-src="assets/images/schwarz-p-metamaterial.png"
+                data-title="3D Finite-Strain Data-Driven Homogenization of Schwarz-P Metamaterials"
+                data-alt="Periodic 3D Schwarz-P metamaterial microstructure, reference and deformed unit cell under macroscopic deformation gradient, and macroscopic stress-strain curves comparing GP, SGP, DNN, and latent variable surrogates"
+                data-caption="Ph.D. dissertation research: 3D finite-strain homogenization of periodic Schwarz-P triply periodic minimal surface (TPMS) metamaterials. Comparison of Gaussian process (GP), sparse GP (SGP), deep neural network, and deep variational latent variable constitutive surrogates against high-fidelity RVE homogenization."
+                aria-label="Enlarge figure: 3D Finite-Strain Data-Driven Homogenization of Schwarz-P Metamaterials"
+              >
+                <img src="assets/images/schwarz-p-metamaterial.png" alt="3D Schwarz-P periodic metamaterial unit cell homogenization and machine learning constitutive surrogate comparison" width="1024" height="343" loading="lazy">
+                <span class="zoom-hint">Click to zoom</span>
+              </button>
+            </div>
+            <div class="research-body">
+              <span class="research-kicker">PH.D. DISSERTATION · 3D METAMATERIALS · NOTRE DAME</span>
+              <h3>3D Finite-Strain Homogenization of Periodic Metamaterials</h3>
+              <p>
+                Full 3D multiscale FE² simulations of architected cellular metamaterials (such as triply periodic Schwarz-P lattices) are computationally prohibitive at finite deformations. In my Ph.D. dissertation (with K. Khandelwal, S. Watts, and D. Tortorelli), we benchmarked Gaussian process, sparse GP, deep neural network, and deep variational latent variable constitutive surrogates to capture complex nonlinear 3D homogenized stress–strain responses.
+              </p>
+              <div class="card-links">
+                <button class="pill-link" type="button" data-bibtex="feng2023dissertation">Dissertation BibTeX</button>
+                <a class="pill-link" href="#publications">Dissertation Details</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 (NEW: Ph.D. Dissertation — 3D Metamaterial Bloch-Wave Stability & Buckling) -->
+          <article class="research-card" data-reveal style="--reveal-delay: 70ms;">
+            <div class="research-figure-frame">
+              <button
+                class="research-figure-btn"
+                type="button"
+                data-full-src="assets/images/schwarz-p-buckling.png"
+                data-title="3D Schwarz-P Metamaterial Bloch-Wave Stability &amp; Buckling Modes"
+                data-alt="3D Schwarz-P periodic metamaterial buckling modes at 10 percent, 20 percent, and 30 percent volume fractions predicted via Bloch-wave stability analysis"
+                data-caption="Nonlinear homogenization and Bloch-wave stability analysis of 3D Schwarz-P periodic metamaterials across 10%, 20%, and 30% volume fractions, identifying critical 1×1×1 short-wavelength microstructural buckling modes under finite compression."
+                aria-label="Enlarge figure: 3D Schwarz-P Metamaterial Bloch-Wave Stability and Buckling Modes"
+              >
+                <img src="assets/images/schwarz-p-buckling.png" alt="3D Schwarz-P periodic metamaterial buckling modes across 10, 20, and 30 percent volume fractions" width="1024" height="576" loading="lazy">
+                <span class="zoom-hint">Click to zoom</span>
+              </button>
+            </div>
+            <div class="research-body">
+              <span class="research-kicker">PH.D. DISSERTATION · MULTISCALE STABILITY · IJNME 2021</span>
+              <h3>Multiscale Buckling &amp; Bloch-Wave Stability of 3D Metamaterials</h3>
+              <p>
+                Under large compressive strains, architected periodic metamaterials can undergo sudden microscopic or macroscopic buckling instabilities that dramatically alter effective stiffness. We extended finite-strain computational homogenization with Bloch-wave bifurcation analysis across 2D periodic composites and 3D Schwarz-P metamaterials (10%–30% volume fractions) to accurately detect critical buckling modes.
+              </p>
+              <div class="card-links">
+                <a class="pill-link" href="https://doi.org/10.1002/nme.6802" target="_blank" rel="noopener">IJNME 2021</a>
+                <button class="pill-link" type="button" data-bibtex="zhang2021homogenization">BibTeX</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="research-card" data-reveal>
             <div class="research-figure-frame">
               <button
                 class="research-figure-btn"
@@ -319,21 +397,20 @@
               </button>
             </div>
             <div class="research-body">
-              <span class="research-kicker">MULTISCALE MODELING · SURROGATES · 2021–2022</span>
-              <h3>Data-Driven FE² Homogenization &amp; Periodic Metamaterials</h3>
+              <span class="research-kicker">MULTISCALE FE² · ANALYTICAL TANGENT · C&amp;S 2022</span>
+              <h3>Data-Driven FE² Analysis with Deep Neural Networks</h3>
               <p>
-                Direct two-scale FE² simulations solve a nonlinear microstructural RVE problem at every macroscopic Gauss point and Newton iteration. We built deep ResNet-1D-CNN and Gaussian process constitutive surrogates equipped with exact analytical material tangents, preserving quadratic Newton-Raphson convergence while accelerating multiscale analyses of 2D and 3D periodic metamaterials.
+                Direct two-scale FE² simulations solve a nonlinear RVE boundary-value problem at every macroscopic Gauss point and Newton iteration. We engineered a ResNet-1D-CNN constitutive surrogate with exact analytical layer-by-layer material tangent backpropagation (&lt;10⁻⁸ error vs. finite differences), preserving quadratic Newton–Raphson convergence inside nonlinear FE solvers.
               </p>
               <div class="card-links">
                 <a class="pill-link" href="https://doi.org/10.1016/j.compstruc.2022.106742" target="_blank" rel="noopener">C&amp;S 2022</a>
-                <a class="pill-link" href="https://doi.org/10.1002/nme.6802" target="_blank" rel="noopener">IJNME 2021</a>
                 <a class="pill-link" href="https://github.com/nfeng2022/Machine-Learning-Surrogate-for-Multiscale-Analysis" target="_blank" rel="noopener">GitHub Code</a>
               </div>
             </div>
           </article>
 
-          <!-- Card 4 -->
-          <article class="research-card">
+          <!-- Card 6 -->
+          <article class="research-card" data-reveal style="--reveal-delay: 70ms;">
             <div class="research-figure-frame">
               <button
                 class="research-figure-btn"
@@ -352,7 +429,7 @@
               <span class="research-kicker">STOCHASTIC FEM · PINNs · 2021–2026</span>
               <h3>Stochastic Mechanics, Neural Dynamics &amp; Physics-Informed Inversion</h3>
               <p>
-                Benchmarked polynomial chaos and stochastic expansions across hyperelasticity, elastoplasticity, and nonlocal damage problems; designed lightweight sparse convolutional neural networks for nonlinear structural dynamics; and extended physics-informed neural networks (PINNs) to multiscale carbon emission source inversion for road infrastructure.
+                Evaluated polynomial chaos and stochastic finite-element expansions across hyperelasticity, elastoplasticity, and nonlocal damage models; proposed lightweight sparse convolutional neural networks for nonlinear structural dynamics; and applied physics-informed neural networks (PINNs) to multiscale carbon emission source inversion for road infrastructure.
               </p>
               <div class="card-links">
                 <a class="pill-link" href="https://doi.org/10.1016/j.compstruc.2020.106408" target="_blank" rel="noopener">C&amp;S 2021</a>
@@ -367,7 +444,7 @@
     <!-- Publications -->
     <section class="section" id="publications">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <div>
             <h2 class="section-title">Publications &amp; Preprints</h2>
             <p class="section-desc">
@@ -376,7 +453,7 @@
           </div>
         </div>
 
-        <div class="pub-controls">
+        <div class="pub-controls" data-reveal>
           <div class="filter-group" role="group" aria-label="Filter publications by type">
             <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All (9)</button>
             <button class="filter-btn" type="button" data-filter="journal" aria-pressed="false">Journal Articles (5)</button>
@@ -387,7 +464,7 @@
         </div>
 
         <ol class="pub-list">
-          <li class="pub-item" data-category="preprint">
+          <li class="pub-item" data-category="preprint" data-reveal>
             <div class="pub-year">2026</div>
             <div>
               <div class="pub-top">
@@ -402,7 +479,7 @@
             </div>
           </li>
 
-          <li class="pub-item" data-category="preprint">
+          <li class="pub-item" data-category="preprint" data-reveal>
             <div class="pub-year">2026</div>
             <div>
               <div class="pub-top">
@@ -420,7 +497,7 @@
             </div>
           </li>
 
-          <li class="pub-item" data-category="journal">
+          <li class="pub-item" data-category="journal" data-reveal>
             <div class="pub-year">2025</div>
             <div>
               <div class="pub-top">
@@ -438,7 +515,7 @@
             </div>
           </li>
 
-          <li class="pub-item" data-category="thesis">
+          <li class="pub-item" data-category="thesis" data-reveal>
             <div class="pub-year">2023</div>
             <div>
               <div class="pub-top">
@@ -446,7 +523,7 @@
               </div>
               <h3 class="pub-title">Applications of Stochastic Methods and Machine Learning Techniques in Computational Mechanics and Topology Optimization</h3>
               <p class="pub-authors"><strong>Nan Feng</strong></p>
-              <p class="pub-venue">Doctoral Dissertation, <em>University of Notre Dame</em> (2023). Advised by Dr. Kapil Khandelwal.</p>
+              <p class="pub-venue">Doctoral Dissertation, <em>University of Notre Dame</em> (2023). Advised by Dr. Kapil Khandelwal. Covers stochastic FEM, data-driven FE², robust topology optimization, and 3D nonlinear homogenization &amp; Bloch-wave stability of periodic Schwarz-P metamaterials.</p>
               <div class="card-links">
                 <a class="pill-link" href="https://scholar.google.com/citations?user=KtpcYwgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
                 <button class="pill-link" type="button" data-bibtex="feng2023dissertation">BibTeX</button>
@@ -454,7 +531,7 @@
             </div>
           </li>
 
-          <li class="pub-item" data-category="journal">
+          <li class="pub-item" data-category="journal" data-reveal>
             <div class="pub-year">2022</div>
             <div>
               <div class="pub-top">
@@ -471,7 +548,7 @@
             </div>
           </li>
 
-          <li class="pub-item" data-category="journal">
+          <li class="pub-item" data-category="journal" data-reveal>
             <div class="pub-year">2021</div>
             <div>
               <div class="pub-top">
@@ -487,7 +564,7 @@
             </div>
           </li>
 
-          <li class="pub-item" data-category="preprint">
+          <li class="pub-item" data-category="preprint" data-reveal>
             <div class="pub-year">2021</div>
             <div>
               <div class="pub-top">
@@ -504,7 +581,7 @@
             </div>
           </li>
 
-          <li class="pub-item" data-category="journal">
+          <li class="pub-item" data-category="journal" data-reveal>
             <div class="pub-year">2021</div>
             <div>
               <div class="pub-top">
@@ -520,7 +597,7 @@
             </div>
           </li>
 
-          <li class="pub-item" data-category="journal">
+          <li class="pub-item" data-category="journal" data-reveal>
             <div class="pub-year">2013</div>
             <div>
               <div class="pub-top">
@@ -541,7 +618,7 @@
     <!-- Open-Source Software -->
     <section class="section section-subtle" id="software">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <div>
             <h2 class="section-title">Open-Source Software</h2>
             <p class="section-desc">
@@ -550,9 +627,9 @@
           </div>
         </div>
 
-        <h3 class="subsection-label">Flagship Research Frameworks &amp; Solvers</h3>
+        <h3 class="subsection-label" data-reveal>Flagship Research Frameworks &amp; Solvers</h3>
         <div class="repo-grid">
-          <article class="repo-card">
+          <article class="repo-card" data-reveal>
             <div class="repo-meta-row">
               <span class="lang-pill">C++17 · Python</span>
               <span class="repo-arrow" aria-hidden="true">↗</span>
@@ -573,7 +650,7 @@
             </div>
           </article>
 
-          <article class="repo-card">
+          <article class="repo-card" data-reveal style="--reveal-delay: 60ms;">
             <div class="repo-meta-row">
               <span class="lang-pill">Python · TensorFlow</span>
               <span class="repo-arrow" aria-hidden="true">↗</span>
@@ -594,7 +671,7 @@
             </div>
           </article>
 
-          <article class="repo-card">
+          <article class="repo-card" data-reveal>
             <div class="repo-meta-row">
               <span class="lang-pill">Python · Numba</span>
               <span class="repo-arrow" aria-hidden="true">↗</span>
@@ -615,7 +692,7 @@
             </div>
           </article>
 
-          <article class="repo-card">
+          <article class="repo-card" data-reveal style="--reveal-delay: 60ms;">
             <div class="repo-meta-row">
               <span class="lang-pill">Python · MATLAB</span>
               <span class="repo-arrow" aria-hidden="true">↗</span>
@@ -637,9 +714,9 @@
           </article>
         </div>
 
-        <h3 class="subsection-label spaced">From-Scratch Bayesian Filtering &amp; Machine Learning Implementations</h3>
+        <h3 class="subsection-label spaced" data-reveal>From-Scratch Bayesian Filtering &amp; Machine Learning Implementations</h3>
         <div class="repo-grid">
-          <article class="repo-card">
+          <article class="repo-card" data-reveal>
             <div class="repo-meta-row">
               <span class="lang-pill">Python · NumPy</span>
               <span class="repo-arrow" aria-hidden="true">↗</span>
@@ -659,7 +736,7 @@
             </div>
           </article>
 
-          <article class="repo-card">
+          <article class="repo-card" data-reveal style="--reveal-delay: 60ms;">
             <div class="repo-meta-row">
               <span class="lang-pill">Python · NumPy</span>
               <span class="repo-arrow" aria-hidden="true">↗</span>
@@ -679,7 +756,7 @@
             </div>
           </article>
 
-          <article class="repo-card">
+          <article class="repo-card" data-reveal>
             <div class="repo-meta-row">
               <span class="lang-pill">Python · Zero-Dep</span>
               <span class="repo-arrow" aria-hidden="true">↗</span>
@@ -699,7 +776,7 @@
             </div>
           </article>
 
-          <article class="repo-card">
+          <article class="repo-card" data-reveal style="--reveal-delay: 60ms;">
             <div class="repo-meta-row">
               <span class="lang-pill">Python · Zero-Dep</span>
               <span class="repo-arrow" aria-hidden="true">↗</span>
@@ -725,14 +802,14 @@
     <!-- Experience, Education & Skills -->
     <section class="section" id="experience">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <div>
             <h2 class="section-title">Experience, Education &amp; Skills</h2>
           </div>
         </div>
 
         <div class="timeline-grid">
-          <div>
+          <div data-reveal>
             <h3 class="subsection-label">Research &amp; Teaching Experience</h3>
             <div class="timeline">
               <div class="timeline-item">
@@ -751,7 +828,7 @@
                 <p class="timeline-org">University of Notre Dame, Notre Dame, IN · Advised by Dr. Kapil Khandelwal</p>
                 <ul class="timeline-bullets">
                   <li>Developed a finite-strain robust topology optimization framework accounting for simultaneous loading, material, and geometric uncertainties.</li>
-                  <li>Created deep neural network, Gaussian process, sparse GP, and variational latent-variable constitutive surrogates to accelerate 2D and 3D multiscale FE² analyses of periodic metamaterials.</li>
+                  <li>Created deep neural network, Gaussian process, sparse GP, and deep variational latent variable constitutive surrogates for 3D finite-strain homogenization and Bloch-wave stability analysis of periodic Schwarz-P metamaterials.</li>
                   <li>Proposed lightweight sparse deep neural networks for linear and nonlinear structural dynamics and evaluated stochastic finite-element expansions across hyperelasticity, elastoplasticity, and nonlocal damage models.</li>
                 </ul>
               </div>
@@ -777,7 +854,7 @@
             </div>
           </div>
 
-          <div>
+          <div data-reveal style="--reveal-delay: 80ms;">
             <h3 class="subsection-label">Education</h3>
             <div class="edu-stack">
               <div class="edu-card">
@@ -799,11 +876,11 @@
             <div class="skills-card" aria-label="Technical skills">
               <div class="skill-group">
                 <div class="skill-cat">Computational Mechanics</div>
-                <div class="skill-items">Nonlinear Solid Mechanics, Linear &amp; Nonlinear Finite Element Analysis (FEA), Multiscale Homogenization (FE²), Robust Topology Optimization, Structural Dynamics</div>
+                <div class="skill-items">Nonlinear Solid Mechanics, Linear &amp; Nonlinear Finite Element Analysis (FEA), 2D/3D Multiscale Homogenization (FE²), Bloch-Wave Stability, Robust Topology Optimization, Structural Dynamics</div>
               </div>
               <div class="skill-group">
                 <div class="skill-cat">Scientific ML &amp; UQ</div>
-                <div class="skill-items">Amortized Variational Bayesian Inference, Uncertainty Quantification, Surrogate Modeling, Deep Learning, Gaussian Process Regression, Physics-Informed Neural Networks (PINNs), Stochastic FEM, Kalman Filtering &amp; Smoothing</div>
+                <div class="skill-items">Amortized Variational Bayesian Inference, Uncertainty Quantification, Surrogate Modeling, Deep Learning, Gaussian Process &amp; Latent Variable Models, PINNs, Stochastic FEM, Kalman Filtering &amp; Smoothing</div>
               </div>
               <div class="skill-group">
                 <div class="skill-cat">Programming &amp; HPC</div>
@@ -822,14 +899,14 @@
     <!-- Honors, Talks & Service -->
     <section class="section section-subtle" id="recognition">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <div>
             <h2 class="section-title">Honors, Presentations &amp; Service</h2>
           </div>
         </div>
 
         <div class="recognition-grid">
-          <div class="info-panel">
+          <div class="info-panel" data-reveal>
             <h3>Honors &amp; Awards</h3>
             <ul class="compact-list">
               <li>
@@ -854,7 +931,7 @@
             </ul>
           </div>
 
-          <div class="info-panel">
+          <div class="info-panel" data-reveal style="--reveal-delay: 60ms;">
             <h3>Selected Talks &amp; Conferences</h3>
             <ul class="compact-list">
               <li>
@@ -876,7 +953,7 @@
             </ul>
           </div>
 
-          <div class="info-panel">
+          <div class="info-panel" data-reveal style="--reveal-delay: 120ms;">
             <h3>Academic Service</h3>
             <ul class="compact-list">
               <li>
@@ -900,11 +977,11 @@
     <!-- Contact -->
     <section class="section" id="contact">
       <div class="container">
-        <div class="contact-card">
+        <div class="contact-card" data-reveal>
           <div>
             <h2>Get in Touch</h2>
             <p>
-              Interested in collaborating on computational mechanics, uncertainty quantification, or scientific ML—or discussing R&amp;D and engineering opportunities? Feel free to reach out by email or explore my code and publications.
+              Interested in collaborating on computational mechanics, uncertainty quantification, 3D metamaterials, or scientific ML—or discussing R&amp;D and engineering opportunities? Feel free to reach out by email or explore my code and publications.
             </p>
           </div>
 

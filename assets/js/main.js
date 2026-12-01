@@ -2,6 +2,7 @@
   'use strict';
 
   const root = document.documentElement;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ------------------------------------------------------------------------
      Theme toggle (light / dark with localStorage + system fallback)
@@ -60,25 +61,31 @@
   }
 
   /* ------------------------------------------------------------------------
-     Active Navigation Link on Scroll (accurate through bottom Contact section)
+     Scroll Progress Bar + Active Navigation Highlight
      ------------------------------------------------------------------------ */
+  const scrollProgress = document.getElementById('scroll-progress');
   const sectionAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
   const trackedSections = sectionAnchors
     .map((a) => ({ id: a.getAttribute('href'), el: document.querySelector(a.getAttribute('href')) }))
     .filter((item) => item.el);
 
   let ticking = false;
-  const updateActiveNav = () => {
+  const updateOnScroll = () => {
     ticking = false;
-    if (!trackedSections.length) return;
-
     const scrollY = window.scrollY;
-    const viewportBottom = scrollY + window.innerHeight;
+    const viewportHeight = window.innerHeight;
     const docHeight = document.documentElement.scrollHeight;
+    const maxScroll = Math.max(1, docHeight - viewportHeight);
 
+    if (scrollProgress) {
+      const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+      scrollProgress.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+    if (!trackedSections.length) return;
     let activeId = trackedSections[0].id;
 
-    if (viewportBottom >= docHeight - 40) {
+    if (scrollY + viewportHeight >= docHeight - 40) {
       activeId = trackedSections[trackedSections.length - 1].id;
     } else {
       const offset = 120;
@@ -97,11 +104,82 @@
   window.addEventListener('scroll', () => {
     if (!ticking) {
       ticking = true;
-      window.requestAnimationFrame(updateActiveNav);
+      window.requestAnimationFrame(updateOnScroll);
     }
   }, { passive: true });
-  window.addEventListener('resize', updateActiveNav, { passive: true });
-  updateActiveNav();
+  window.addEventListener('resize', updateOnScroll, { passive: true });
+  updateOnScroll();
+
+  /* ------------------------------------------------------------------------
+     Tasteful Scroll-Reveal Animations (IntersectionObserver + fast-scroll guard)
+     ------------------------------------------------------------------------ */
+  const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
+  const revealVisibleNodes = () => {
+    const threshold = window.innerHeight + 40;
+    for (const node of revealNodes) {
+      if (!node.classList.contains('is-visible') && node.getBoundingClientRect().top <= threshold) {
+        node.classList.add('is-visible');
+      }
+    }
+  };
+
+  if (!prefersReducedMotion && 'IntersectionObserver' in window && revealNodes.length) {
+    root.classList.add('js-reveal-ready');
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -30px 0px', threshold: 0.04 }
+    );
+
+    revealNodes.forEach((node) => {
+      if (node.getBoundingClientRect().top < window.innerHeight * 0.96) {
+        node.classList.add('is-visible');
+      } else {
+        revealObserver.observe(node);
+      }
+    });
+
+    window.addEventListener('scroll', revealVisibleNodes, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------------
+     Interactive Simulation Animation Toggle (Live GIF <-> Final Static PNG)
+     ------------------------------------------------------------------------ */
+  const simToggleBtn = document.getElementById('rto3d-anim-toggle');
+  const simImg = document.getElementById('rto3d-figure-img');
+  const simFigureBtn = document.getElementById('rto3d-figure-btn');
+  const simBadge = document.getElementById('rto3d-live-badge');
+
+  if (simToggleBtn && simImg && simFigureBtn) {
+    const animSrc = simImg.dataset.animSrc;
+    const staticSrc = simImg.dataset.staticSrc;
+    let isAnimated = !prefersReducedMotion;
+
+    const renderSimState = () => {
+      const src = isAnimated ? animSrc : staticSrc;
+      simImg.src = src;
+      simFigureBtn.dataset.fullSrc = src;
+      simToggleBtn.textContent = isAnimated ? 'Final Frame' : 'Play 3D';
+      simToggleBtn.setAttribute('aria-pressed', String(isAnimated));
+      if (simBadge) {
+        simBadge.classList.toggle('is-paused', !isAnimated);
+        const label = simBadge.querySelector('.live-badge-text');
+        if (label) label.textContent = isAnimated ? 'Live 3D Evolution' : 'Converged Design';
+      }
+    };
+
+    renderSimState();
+    simToggleBtn.addEventListener('click', () => {
+      isAnimated = !isAnimated;
+      renderSimState();
+    });
+  }
 
   /* ------------------------------------------------------------------------
      Publication Filter
@@ -115,7 +193,10 @@
     pubItems.forEach((item) => {
       const match = category === 'all' || item.dataset.category === category;
       item.hidden = !match;
-      if (match) visible += 1;
+      if (match) {
+        item.classList.add('is-visible');
+        visible += 1;
+      }
     });
     if (pubCount) {
       pubCount.textContent = `Showing ${visible} of ${pubItems.length} entries`;
