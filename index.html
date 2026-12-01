@@ -323,7 +323,7 @@
             </div>
           </li>
 
-          <!-- 3. 2025 IJNME Robust Topology Optimization (Interactive 3-View Switcher: Live 3D / 3D Final / 2D Block) -->
+          <!-- 3. 2025 IJNME Robust Topology Optimization (Side-by-side 2D & 3D Live Evolution Panels!) -->
           <li class="pub-item" data-category="journal" data-reveal>
             <div class="pub-year">2025</div>
             <div class="pub-content">
@@ -333,7 +333,7 @@
                 </div>
                 <span class="live-badge" id="rto-live-badge">
                   <span class="live-badge-dot" aria-hidden="true"></span>
-                  <span class="live-badge-text">Live 3D Evolution</span>
+                  <span class="live-badge-text">Live 2D &amp; 3D Evolution</span>
                 </span>
               </div>
               <h3 class="pub-title">Finite Strain Robust Topology Optimization Considering Multiple Uncertainties</h3>
@@ -350,36 +350,69 @@
               </div>
 
               <div class="pub-media">
-                <div class="media-switcher" role="group" aria-label="Switch robust topology optimization figure view">
-                  <button class="media-tab active" type="button" data-rto-view="anim3d" aria-pressed="true">Live 3D Evolution</button>
-                  <button class="media-tab" type="button" data-rto-view="final3d" aria-pressed="false">3D Converged</button>
-                  <button class="media-tab" type="button" data-rto-view="block2d" aria-pressed="false">2D Benchmark</button>
-                </div>
-                <figure class="pub-figure-wrap">
-                  <button
-                    class="research-figure-btn"
-                    id="rto-figure-btn"
-                    type="button"
-                    data-full-src="assets/images/rto-3d-column-anim.gif"
-                    data-title="3D Finite-Strain Robust Topology Optimization — Live Evolution (40×40×120 C++17 GMG)"
-                    data-alt="Animated comparison of deterministic vs robust 3D finite-strain topology optimization of a pinned column"
-                    data-caption="Live optimization evolution of a 3D pinned column (192,000 H8 elements, 610,203 DOFs via C++17 Geometric Multigrid). Unlike the solid deterministic column, the robust design evolves a hollow braced lattice that resists buckling under uncertainty."
-                    aria-label="Enlarge figure: Finite Strain Robust Topology Optimization"
-                  >
-                    <img
-                      id="rto-figure-img"
-                      src="assets/images/rto-3d-column-anim.gif"
-                      alt="Animated comparison of deterministic vs robust 3D finite-strain topology optimization of a pinned column"
-                      width="1030"
-                      height="423"
-                      loading="lazy"
+                <div class="pub-media-grid">
+                  <!-- Left Panel: 2D Pinned Column Live Evolution (Original Site) / 2D Block Benchmark -->
+                  <figure class="pub-figure-wrap">
+                    <div class="media-switcher" role="group" aria-label="Switch 2D robust topology optimization view">
+                      <button class="media-tab active" type="button" data-rto2d-view="anim2d" aria-pressed="true">2D Column (Live)</button>
+                      <button class="media-tab" type="button" data-rto2d-view="block2d" aria-pressed="false">2D Block (RD-10)</button>
+                    </div>
+                    <button
+                      class="research-figure-btn"
+                      id="rto2d-figure-btn"
+                      type="button"
+                      data-full-src="assets/images/rto-2d-column-anim.gif"
+                      data-title="2D Pinned Column — Deterministic vs. Robust Design Evolution"
+                      data-alt="Animated evolution of 2D pinned column finite-strain topology optimization comparing deterministic design against robust design under geometric uncertainty"
+                      data-caption="2D pinned column benchmark (60×180 mesh, geometric uncertainty): problem setup (left), deterministic design evolution (middle), and robust design evolution against geometric uncertainty (right)."
+                      aria-label="Enlarge figure: 2D Pinned Column Robust Topology Optimization"
                     >
-                    <span class="zoom-hint">Click to zoom</span>
-                  </button>
-                  <figcaption class="pub-figure-caption" id="rto-figure-caption">
-                    Live optimization evolution of a 3D pinned column (192,000 H8 elements, 610,203 DOFs via C++17 Geometric Multigrid). Unlike the solid deterministic column, the robust design evolves a hollow braced lattice that resists buckling under uncertainty.
-                  </figcaption>
-                </figure>
+                      <img
+                        id="rto2d-figure-img"
+                        src="assets/images/rto-2d-column-anim.gif"
+                        alt="Animated evolution of 2D pinned column comparing deterministic and robust design under geometric uncertainty"
+                        width="853"
+                        height="480"
+                        loading="lazy"
+                      >
+                      <span class="zoom-hint">Click to zoom</span>
+                    </button>
+                    <figcaption class="pub-figure-caption" id="rto2d-figure-caption">
+                      2D pinned column evolution (60×180 mesh): setup, deterministic design, and robust design against geometric uncertainty.
+                    </figcaption>
+                  </figure>
+
+                  <!-- Right Panel: 3D Pinned Column Live Evolution / 3D Converged -->
+                  <figure class="pub-figure-wrap">
+                    <div class="media-switcher" role="group" aria-label="Switch 3D robust topology optimization view">
+                      <button class="media-tab active" type="button" data-rto3d-view="anim3d" aria-pressed="true">3D Column (Live)</button>
+                      <button class="media-tab" type="button" data-rto3d-view="final3d" aria-pressed="false">3D Converged</button>
+                    </div>
+                    <button
+                      class="research-figure-btn"
+                      id="rto3d-figure-btn"
+                      type="button"
+                      data-full-src="assets/images/rto-3d-column-anim.gif"
+                      data-title="3D Finite-Strain Robust Topology Optimization — Live Evolution (40×40×120 C++17 GMG)"
+                      data-alt="Animated comparison of deterministic vs robust 3D finite-strain topology optimization of a pinned column"
+                      data-caption="Live optimization evolution of a 3D pinned column (192,000 H8 elements, 610,203 DOFs via C++17 Geometric Multigrid). Unlike the solid deterministic column, the robust design evolves a hollow braced lattice that resists buckling under uncertainty."
+                      aria-label="Enlarge figure: 3D Pinned Column Robust Topology Optimization"
+                    >
+                      <img
+                        id="rto3d-figure-img"
+                        src="assets/images/rto-3d-column-anim.gif"
+                        alt="Animated comparison of deterministic vs robust 3D finite-strain topology optimization of a pinned column"
+                        width="1030"
+                        height="423"
+                        loading="lazy"
+                      >
+                      <span class="zoom-hint">Click to zoom</span>
+                    </button>
+                    <figcaption class="pub-figure-caption" id="rto3d-figure-caption">
+                      3D pinned column evolution (40×40×120 C++17 GMG, 610k DOFs): deterministic solid column vs. hollow braced robust lattice.
+                    </figcaption>
+                  </figure>
+                </div>
               </div>
             </div>
           </li>

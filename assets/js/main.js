@@ -149,72 +149,99 @@
   }
 
   /* ------------------------------------------------------------------------
-     Interactive 3-View Media Switcher for 2025 RTO Paper (Live 3D / 3D Final / 2D Block)
+     Interactive Side-by-Side 2D & 3D Media Switchers for 2025 RTO Paper
      ------------------------------------------------------------------------ */
-  const rtoViews = {
+  const rto2dViews = {
+    anim2d: {
+      src: 'assets/images/rto-2d-column-anim.gif',
+      alt: 'Animated evolution of 2D pinned column comparing deterministic and robust design under geometric uncertainty',
+      title: '2D Pinned Column — Deterministic vs. Robust Design Evolution',
+      caption: '2D pinned column evolution (60×180 mesh): setup, deterministic design, and robust design against geometric uncertainty.',
+      fullCaption: '2D pinned column benchmark (60×180 mesh, geometric uncertainty): problem setup (left), deterministic design evolution (middle), and robust design evolution against geometric uncertainty (right).',
+      isLive: true
+    },
+    block2d: {
+      src: 'assets/images/rto-2d-block.png',
+      alt: '2D compression block benchmark comparing deterministic design against robust RD-10 design under combined load, material, and geometric uncertainties',
+      title: '2D Finite-Strain Compression Block Benchmark (160×160 Q4, Combined Uncertainties)',
+      caption: '2D compression block RD-10 (160×160 Q4, load + material + geometric uncertainties): slender deterministic columns vs. braced robust Y-legs.',
+      fullCaption: 'Paper Section 7 benchmark (160×160 Q4 mesh, combined loading, material, and geometric KL random fields): the robust optimum (RD-10) replaces slender deterministic columns with curved outer Y-legs and upper shear-bracing arches.',
+      isLive: false
+    }
+  };
+
+  const rto3dViews = {
     anim3d: {
       src: 'assets/images/rto-3d-column-anim.gif',
       alt: 'Animated comparison of deterministic vs robust 3D finite-strain topology optimization of a pinned column',
       title: '3D Finite-Strain Robust Topology Optimization — Live Evolution (40×40×120 C++17 GMG)',
-      caption: 'Live optimization evolution of a 3D pinned column (192,000 H8 elements, 610,203 DOFs via C++17 Geometric Multigrid). Unlike the solid deterministic column, the robust design evolves a hollow braced lattice that resists buckling under uncertainty.',
-      badgeText: 'Live 3D Evolution',
+      caption: '3D pinned column evolution (40×40×120 C++17 GMG, 610k DOFs): deterministic solid column vs. hollow braced robust lattice.',
+      fullCaption: 'Live optimization evolution of a 3D pinned column (192,000 H8 elements, 610,203 DOFs via C++17 Geometric Multigrid). Unlike the solid deterministic column, the robust design evolves a hollow braced lattice that resists buckling under uncertainty.',
       isLive: true
     },
     final3d: {
       src: 'assets/images/rto-3d-column.png',
       alt: 'Converged deterministic vs robust 3D finite-strain topology optimization of a pinned column with cross-sections',
       title: '3D Finite-Strain Robust Topology Optimization — Converged Final Design',
-      caption: 'Converged 3D pinned column topologies with mid-Y and mid-Z cross-sections (40×40×120 mesh, C++17 Element-Galerkin Geometric Multigrid, material uncertainty).',
-      badgeText: '3D Converged',
-      isLive: false
-    },
-    block2d: {
-      src: 'assets/images/rto-2d-block.png',
-      alt: '2D compression block benchmark comparing deterministic design against robust RD-10 design under combined load, material, and geometric uncertainties',
-      title: '2D Finite-Strain Compression Block Benchmark (160×160 Q4, Combined Uncertainties)',
-      caption: 'Paper Section 7 benchmark (160×160 Q4 mesh, combined loading, material, and geometric KL random fields): the robust optimum (RD-10) replaces slender deterministic columns with curved outer Y-legs and upper shear-bracing arches.',
-      badgeText: '2D Benchmark',
+      caption: 'Converged 3D pinned column topologies with mid-Y and mid-Z cross-sections (40×40×120 C++17 GMG, material uncertainty).',
+      fullCaption: 'Converged 3D pinned column topologies with mid-Y and mid-Z cross-sections (40×40×120 mesh, C++17 Element-Galerkin Geometric Multigrid, material uncertainty).',
       isLive: false
     }
   };
 
-  const rtoImg = document.getElementById('rto-figure-img');
-  const rtoBtn = document.getElementById('rto-figure-btn');
-  const rtoCaption = document.getElementById('rto-figure-caption');
   const rtoBadge = document.getElementById('rto-live-badge');
-  const rtoTabs = document.querySelectorAll('[data-rto-view]');
+  let rto2dLive = !prefersReducedMotion;
+  let rto3dLive = !prefersReducedMotion;
 
-  const setRtoView = (viewKey) => {
-    const view = rtoViews[viewKey];
-    if (!view || !rtoImg || !rtoBtn) return;
-
-    rtoImg.src = view.src;
-    rtoImg.alt = view.alt;
-    rtoBtn.dataset.fullSrc = view.src;
-    rtoBtn.dataset.title = view.title;
-    rtoBtn.dataset.alt = view.alt;
-    rtoBtn.dataset.caption = view.caption;
-    if (rtoCaption) rtoCaption.textContent = view.caption;
-
-    if (rtoBadge) {
-      rtoBadge.classList.toggle('is-paused', !view.isLive);
-      const label = rtoBadge.querySelector('.live-badge-text');
-      if (label) label.textContent = view.badgeText;
+  const syncRtoBadge = () => {
+    if (!rtoBadge) return;
+    const anyLive = rto2dLive || rto3dLive;
+    rtoBadge.classList.toggle('is-paused', !anyLive);
+    const label = rtoBadge.querySelector('.live-badge-text');
+    if (label) {
+      if (rto2dLive && rto3dLive) label.textContent = 'Live 2D & 3D Evolution';
+      else if (rto2dLive) label.textContent = 'Live 2D Evolution';
+      else if (rto3dLive) label.textContent = 'Live 3D Evolution';
+      else label.textContent = 'Converged Benchmarks';
     }
-
-    rtoTabs.forEach((tab) => {
-      const active = tab.dataset.rtoView === viewKey;
-      tab.classList.toggle('active', active);
-      tab.setAttribute('aria-pressed', String(active));
-    });
   };
 
-  if (rtoTabs.length) {
-    setRtoView(prefersReducedMotion ? 'final3d' : 'anim3d');
-    rtoTabs.forEach((tab) => {
-      tab.addEventListener('click', () => setRtoView(tab.dataset.rtoView));
+  const wireMediaPanel = (views, attrName, imgId, btnId, capId, onStateChange) => {
+    const img = document.getElementById(imgId);
+    const btn = document.getElementById(btnId);
+    const cap = document.getElementById(capId);
+    const tabs = document.querySelectorAll(`[${attrName}]`);
+    if (!img || !btn || !tabs.length) return null;
+
+    const apply = (key) => {
+      const v = views[key];
+      if (!v) return;
+      img.src = v.src;
+      img.alt = v.alt;
+      btn.dataset.fullSrc = v.src;
+      btn.dataset.title = v.title;
+      btn.dataset.alt = v.alt;
+      btn.dataset.caption = v.fullCaption;
+      if (cap) cap.textContent = v.caption;
+      tabs.forEach((t) => {
+        const active = t.getAttribute(attrName) === key;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-pressed', String(active));
+      });
+      onStateChange(v.isLive);
+      syncRtoBadge();
+    };
+
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => apply(t.getAttribute(attrName)));
     });
-  }
+    return apply;
+  };
+
+  const apply2d = wireMediaPanel(rto2dViews, 'data-rto2d-view', 'rto2d-figure-img', 'rto2d-figure-btn', 'rto2d-figure-caption', (live) => { rto2dLive = live; });
+  const apply3d = wireMediaPanel(rto3dViews, 'data-rto3d-view', 'rto3d-figure-img', 'rto3d-figure-btn', 'rto3d-figure-caption', (live) => { rto3dLive = live; });
+  if (apply2d) apply2d(prefersReducedMotion ? 'block2d' : 'anim2d');
+  if (apply3d) apply3d(prefersReducedMotion ? 'final3d' : 'anim3d');
 
   /* ------------------------------------------------------------------------
      Publication Filter
