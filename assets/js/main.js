@@ -173,19 +173,23 @@
   const rto3dViews = {
     anim3d: {
       src: 'assets/images/rto-3d-column-anim.gif',
+      width: 1040,
+      height: 585,
       alt: 'Animated comparison of deterministic vs robust 3D finite-strain topology optimization of a pinned column',
       title: '3D Finite-Strain Robust Topology Optimization — Live Evolution (40×40×120 C++17 GMG)',
       caption: '3D pinned column evolution (40×40×120 C++17 GMG, 610k DOFs): deterministic solid column vs. hollow braced robust lattice.',
       fullCaption: 'Live optimization evolution of a 3D pinned column (192,000 H8 elements, 610,203 DOFs via C++17 Geometric Multigrid). Unlike the solid deterministic column, the robust design evolves a hollow braced lattice that resists buckling under uncertainty.',
       isLive: true
     },
-    final3d: {
-      src: 'assets/images/rto-3d-column.png',
-      alt: 'Converged deterministic vs robust 3D finite-strain topology optimization of a pinned column with cross-sections',
-      title: '3D Finite-Strain Robust Topology Optimization — Converged Final Design',
-      caption: 'Converged 3D pinned column topologies with mid-Y and mid-Z cross-sections (40×40×120 C++17 GMG, material uncertainty).',
-      fullCaption: 'Converged 3D pinned column topologies with mid-Y and mid-Z cross-sections (40×40×120 mesh, C++17 Element-Galerkin Geometric Multigrid, material uncertainty).',
-      isLive: false
+    arch3d: {
+      src: 'assets/images/rto-3d-arch-anim.gif',
+      width: 1122,
+      height: 496,
+      alt: 'Animated smooth 3D iso-surface comparison of deterministic vs robust finite-strain topology optimization of a 3D curved shallow arch',
+      title: '3D Curved Shallow Arch — Deterministic vs. Robust Evolution (240×16×24 C++17)',
+      caption: '3D curved shallow arch evolution (240×16×24, 92k H8 elements, 307k DOFs, load + material + geometric UQ): twin ribs vs. 3D Warren space-frame with X-bracing.',
+      fullCaption: 'Live smooth 3D iso-surface evolution of a curved shallow arch (240×16×24 mesh, 92,160 curved H8 elements, 307,275 DOFs, matched 11% volume fraction). Under simultaneous 3D loading, material, and geometric uncertainties (16 UQ modes), the robust design evolves a deep open-web 3D Warren truss space-frame with continuous diagonal X-bracing.',
+      isLive: true
     }
   };
 
@@ -218,6 +222,8 @@
       if (!v) return;
       img.src = v.src;
       img.alt = v.alt;
+      if (v.width) img.width = v.width;
+      if (v.height) img.height = v.height;
       btn.dataset.fullSrc = v.src;
       btn.dataset.title = v.title;
       btn.dataset.alt = v.alt;
@@ -241,7 +247,7 @@
   const apply2d = wireMediaPanel(rto2dViews, 'data-rto2d-view', 'rto2d-figure-img', 'rto2d-figure-btn', 'rto2d-figure-caption', (live) => { rto2dLive = live; });
   const apply3d = wireMediaPanel(rto3dViews, 'data-rto3d-view', 'rto3d-figure-img', 'rto3d-figure-btn', 'rto3d-figure-caption', (live) => { rto3dLive = live; });
   if (apply2d) apply2d(prefersReducedMotion ? 'block2d' : 'anim2d');
-  if (apply3d) apply3d(prefersReducedMotion ? 'final3d' : 'anim3d');
+  if (apply3d) apply3d('anim3d');
 
   /* ------------------------------------------------------------------------
      Publication Filter
