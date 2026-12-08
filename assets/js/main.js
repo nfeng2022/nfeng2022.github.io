@@ -182,9 +182,9 @@
       isLive: true
     },
     arch3d: {
-      src: 'assets/images/rto-3d-arch-anim.gif',
-      width: 1122,
-      height: 496,
+      src: 'assets/images/rto-3d-arch-anim.gif?v=2',
+      width: 1040,
+      height: 585,
       alt: 'Animated smooth 3D iso-surface comparison of deterministic vs robust finite-strain topology optimization of a 3D curved shallow arch',
       title: '3D Curved Shallow Arch — Deterministic vs. Robust Evolution (240×16×24 C++17)',
       caption: '3D curved shallow arch evolution (240×16×24, 92k H8 elements, 307k DOFs, load + material + geometric UQ): twin ribs vs. 3D Warren space-frame with X-bracing.',
