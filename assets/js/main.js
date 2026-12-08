@@ -192,6 +192,7 @@
       isLive: true
     }
   };
+  rto3dViews.final3d = rto3dViews.arch3d;
 
   const rtoBadge = document.getElementById('rto-live-badge');
   let rto2dLive = !prefersReducedMotion;
